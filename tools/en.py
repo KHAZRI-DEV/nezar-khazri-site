@@ -279,6 +279,7 @@ def translate(doc, fr_path, en_path, depth):
     d = d.replace('"jobTitle": "Marketing digital, data & e-commerce"', '"jobTitle": "Digital marketing, data & e-commerce"')
     # assets go one level up
     d = re.sub(r'(src|href|poster)="((?:\.\./)*)(assets/|styles\.css|main\.js|cv/)', lambda m: f'{m.group(1)}="../{m.group(2)}{m.group(3)}', d)
+    d = d.replace('cv/nezar-khazri-cv.pdf', 'cv/nezar-khazri-cv-en.pdf')  # English CV
     # canonical / og url
     d = d.replace(f'<link rel="canonical" href="{DOMAIN}{fr_path}">', f'<link rel="canonical" href="{DOMAIN}/en{fr_path}">')
     d = d.replace(f'<meta property="og:url" content="{DOMAIN}{fr_path}">', f'<meta property="og:url" content="{DOMAIN}/en{fr_path}"><meta property="og:locale" content="en_GB">')
