@@ -6,8 +6,8 @@ DOMAIN = 'https://nezar-khazri.vercel.app'
 T = {
 # head / nav
 "Nezar Khazri · Marketing digital, data & e-commerce": "Nezar Khazri · Digital marketing, data & e-commerce",
-"Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, +27 % de leads, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.":
- "Nezar Khazri, digital marketing, data and e-commerce. +34% site traffic, +27% leads, 127K LinkedIn impressions, 100+ posts created: projects, automation lab, certifications.",
+"Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, ≈27 leads par mois, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.":
+ "Nezar Khazri, digital marketing, data and e-commerce. +34% site traffic, ≈27 leads a month, 127K LinkedIn impressions, 100+ posts created: projects, automation lab, certifications.",
 "Aller au contenu": "Skip to content", "Accueil": "Home", "Navigation principale": "Main navigation",
 "Résultats": "Results", "Projets": "Projects", "Parcours": "Experience", "English version": "Version française",
 "Contact ↗": "Contact ↗",
@@ -77,7 +77,7 @@ T = {
 "Message client": "Customer message",
 "Merci pour votre commande #{n} ! Elle est confirmée et sera expédiée sous 48 h.": "Thanks for your order #{n}! It's confirmed and will ship within 48 h.",
 "Merci pour votre commande #1042 ! Elle est confirmée et sera expédiée sous 48 h.": "Thanks for your order #1042! It's confirmed and will ship within 48 h.",
-"Mesure": "Tracking", "Confirmations de commande": "Order confirmations", "Relances clients": "Customer follow-ups",
+"Mesure": "Tracking", "leads par mois": "leads per month", "leads et 4 nouveaux clients / mois": "leads and 4 new clients / month", "leads / mois": "leads / month", "≈27 leads / mois": "≈27 leads / month", "Confirmations de commande": "Order confirmations", "Relances clients": "Customer follow-ups",
 "Retargeting sur événements": "Event-based retargeting",
 "Exemple animé, inspiré des workflows mis en place chez Vuarnet.": "Animated example, inspired by the workflows set up at Vuarnet.",
 # method
@@ -107,8 +107,8 @@ T = {
 "Assistant Chef de Projet E-commerce & Growth": "Assistant Project Manager, E-commerce & Growth",
 "Analyse e-commerce, optimisation UX et A/B testing, insights marché, marketing automation.": "E-commerce analysis, UX optimisation and A/B testing, market insights, marketing automation.",
 "Assistant Chef de Projet Marketing & Sales": "Assistant Project Manager, Marketing & Sales",
-"Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, +27 % de leads.":
- "Social intelligence for 39+ brands in 8 countries. Website redesign and LinkedIn strategy: +34% traffic, +27% leads.",
+"Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, ≈27 leads par mois.":
+ "Social intelligence for 39+ brands in 8 countries. Website redesign and LinkedIn strategy: +34% traffic, ≈27 leads a month.",
 "Marketing digital, contenu, SEO & média": "Digital marketing, content, SEO & media",
 "100+ posts créés, audit et plan SEO, puis en freelance : media planning DOOH et pitchs de plateformes.":
  "100+ posts created, SEO audit and plan, then freelance: DOOH media planning and platform pitches.",
@@ -193,8 +193,8 @@ T = {
 "Contenu": "Content", "Écrit avec les sales, le marketing et la direction générale, produit par produit.": "Written with sales, marketing and senior management, product by product.",
 "Wireframes puis prototype UX/UI sur Figma, desktop et mobile, intégré avec l'équipe tech.": "Wireframes then a UX/UI prototype in Figma, desktop and mobile, built with the tech team.",
 "Une stratégie LinkedIn pour amener des prospects qualifiés vers le nouveau site.": "A LinkedIn strategy to bring qualified prospects to the new website.",
-"Après la refonte et la stratégie LinkedIn : +34 % de trafic, 127 000 impressions LinkedIn, +27 % de leads et 4 nouveaux clients par mois.":
- "After the redesign and the LinkedIn strategy: +34% traffic, 127,000 LinkedIn impressions, +27% leads and 4 new clients a month.",
+"Après la refonte et la stratégie LinkedIn : +34 % de trafic, 127 000 impressions LinkedIn, ≈27 leads par mois et 4 nouveaux clients par mois.":
+ "After the redesign and the LinkedIn strategy: +34% traffic, 127,000 LinkedIn impressions, ≈27 leads a month and 4 new clients a month.",
 # case: fitness
 "Fitness Park Media Network : vendre une audience active aux marques": "Fitness Park Media Network: selling an active audience to brands",
 "Fitness Park Media Network : vendre une audience active aux marques · Nezar Khazri": "Fitness Park Media Network: selling an active audience to brands · Nezar Khazri",

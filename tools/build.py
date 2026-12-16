@@ -9,11 +9,11 @@ CASES = [
  dict(slug='dynvibe-refonte-site-linkedin', brand='dynvibe', cat='Web · Growth · LinkedIn', year='2024', img='dyn-hero',
   title="Refonte du site et stratégie LinkedIn : de l'expertise invisible à 4 nouveaux clients par mois",
   short="Un site qui n'expliquait pas l'offre. Audit, benchmark, refonte UX/UI sur Figma, puis une stratégie LinkedIn.",
-  kpis=[('+34 %', 'de trafic sur le site'), ('127 K', 'impressions LinkedIn'), ('+27 %', 'de leads'), ('4', 'nouveaux clients / mois')],
+  kpis=[('+34 %', 'de trafic sur le site'), ('127 K', 'impressions LinkedIn'), ('≈27', 'leads par mois'), ('4', 'nouveaux clients / mois')],
   ctx="Dynvibe est une agence de social intelligence. En arrivant sur son site, on comprenait qu'il s'agissait d'une agence d'études, mais pas ce qu'elle fait exactement. Je l'ai repéré dès mon arrivée, dès le premier titre de la page d'accueil.",
   obs="Les clients arrivés par le site le confirmaient : à la première visite, ils ne comprenaient pas l'offre. Google Analytics montrait des sessions courtes (19 s en organic social, 50 s en organique), un faible engagement et un problème d'indexation de la page d'accueil.",
   steps=[('Diagnostic', "Google Analytics, enquête clients, benchmark (Spate, Semantiweb), diagramme d'Ishikawa."), ('Contenu', "Écrit avec les sales, le marketing et la direction générale, produit par produit."), ('Design', "Wireframes puis prototype UX/UI sur Figma, desktop et mobile, intégré avec l'équipe tech."), ('Acquisition', "Une stratégie LinkedIn pour amener des prospects qualifiés vers le nouveau site.")],
-  res="Après la refonte et la stratégie LinkedIn : +34 % de trafic, 127 000 impressions LinkedIn, +27 % de leads et 4 nouveaux clients par mois.",
+  res="Après la refonte et la stratégie LinkedIn : +34 % de trafic, 127 000 impressions LinkedIn, ≈27 leads par mois et 4 nouveaux clients par mois.",
   gallery=['dyn-newold', 'dyn-ga', 'dyn-ishikawa', 'dyn-proto'], tools=['ga', 'figma', 'semrush']),
  dict(slug='zara-rewear-commerce-circulaire', brand=None, cat='Concept produit · E-commerce circulaire', year='', img='zara-dashboard',
   title="Zara Rewear : une app et un dashboard pour donner une seconde vie aux vêtements",
@@ -162,7 +162,7 @@ C = {c['slug'].split('-')[0]: c for c in CASES}
 
 def index():
     kp = [('34', '+', ' %', 'de trafic sur le site', 'Refonte · Dynvibe'), ('127', '', ' K', 'impressions LinkedIn', 'Stratégie LinkedIn · Dynvibe'),
-          ('27', '+', ' %', 'de leads', 'Refonte + LinkedIn · Dynvibe'), ('4', '', '', 'nouveaux clients par mois', 'Refonte + LinkedIn · Dynvibe'),
+          ('27', '≈', '', 'leads par mois', 'Refonte + LinkedIn · Dynvibe'), ('4', '', '', 'nouveaux clients par mois', 'Refonte + LinkedIn · Dynvibe'),
           ('39', '', '+', 'marques étudiées', 'Social intelligence · 8 pays'), ('100', '', '+', 'posts créés', 'Coca-Cola, Pringles, Cepsa…')]
     kh = ''.join(f'<div class="kpi rv"><b data-count="{n}" data-pre="{p}" data-suf="{s}">{p}{n}{s}</b><span>{l}</span><small>{src}</small></div>' for n, p, s, l, src in kp)
     lgs = ['vuarnet_black', 'loreal', 'cocacola', 'ubisoft', 'sanofi', 'laneige', 'bonduelle', 'twinings', 'totalenergies', 'gillette', 'cepsa', 'fitnesspark', 'nuxe', 'carrefour', 'dynvibe', 'marcomedge']
@@ -177,7 +177,7 @@ def index():
         return f'<article class="cert {"big" if big else ""} rv"><div class="cimg"><img src="{A}/certs/{f}.webp" alt="Certificat {e(t)}" loading="lazy"></div><div class="cinfo"><small>{org}</small><h3>{e(t)}</h3>{a}</div></article>'
     feat = ''.join(cert(c, True) for c in CERTS if c[4])
     rest = ''.join(cert(c, False) for c in CERTS if not c[4])
-    p = head('Nezar Khazri · Marketing digital, data & e-commerce', "Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, +27 % de leads, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.", '/')
+    p = head('Nezar Khazri · Marketing digital, data & e-commerce', "Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, ≈27 leads par mois, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.", '/')
     p += nav(0, 'en/index.html')
     p += f'''<main id="main">
 <section class="hero">
@@ -194,7 +194,7 @@ def index():
   </div>
   <div class="fcard f1"><b>+34 %</b><span>de trafic après la refonte du site</span></div>
   <div class="fcard f2"><b>127 K</b><span>impressions LinkedIn</span></div>
-  <div class="fcard f3"><b>+27 %</b><span>de leads · 4 clients / mois</span></div>
+  <div class="fcard f3"><b>≈27</b><span>leads et 4 nouveaux clients / mois</span></div>
   <div class="fcard f4"><b>39+</b><span>marques analysées · 8 pays</span></div>
 </section>
 
@@ -212,9 +212,9 @@ def index():
     <div class="ftext">{logo('dynvibe')}<span class="cat">Web · Growth · LinkedIn · 2024</span>
       <h3>Refonte du site et stratégie LinkedIn : de l'expertise invisible à 4 nouveaux clients par mois.</h3>
       <p>Le site n'expliquait pas l'offre. J'ai mené le projet de A à Z : Google Analytics, enquête clients, benchmark, refonte UX/UI sur Figma, puis une stratégie LinkedIn.</p>
-      <div class="mk"><div><b>+34 %</b><span>trafic</span></div><div><b>127 K</b><span>impressions</span></div><div><b>+27 %</b><span>leads</span></div><div><b>4</b><span>clients / mois</span></div></div>
+      <div class="mk"><div><b>+34 %</b><span>trafic</span></div><div><b>127 K</b><span>impressions</span></div><div><b>≈27</b><span>leads / mois</span></div><div><b>4</b><span>clients / mois</span></div></div>
       <a class="btn dark" href="{link(C['dynvibe'])}">Lire l'étude de cas →</a></div>
-    <div class="fvis tilt">{laptop(f'{A}/img/dyn-hero.webp')}<div class="chip c-a">Sessions 19 s → refonte</div><div class="chip c-b">+27 % leads</div></div>
+    <div class="fvis tilt">{laptop(f'{A}/img/dyn-hero.webp')}<div class="chip c-a">Sessions 19 s → refonte</div><div class="chip c-b">≈27 leads / mois</div></div>
   </article>
 
   <article class="feat dark-feat flipx rv" id="zara">
@@ -302,7 +302,7 @@ def index():
   <div class="head rv"><span class="kick">Parcours</span><h2>Expériences<br><em>et formation.</em></h2></div>
   <div class="tl">
     <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="{A}/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Assistant Chef de Projet E-commerce &amp; Growth</h3><p>Analyse e-commerce, optimisation UX et A/B testing, insights marché, marketing automation.</p></div>
-    <div class="rv"><time>Avr. → sept. 2024</time><img src="{A}/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Chef de Projet Marketing &amp; Sales</h3><p>Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, +27 % de leads.</p></div>
+    <div class="rv"><time>Avr. → sept. 2024</time><img src="{A}/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Chef de Projet Marketing &amp; Sales</h3><p>Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, ≈27 leads par mois.</p></div>
     <div class="rv"><time>Mars → août 2023 · freelance 2026</time><img src="{A}/logos/marcomedge.webp" alt="Marcom Edge"><h3>Marketing digital, contenu, SEO &amp; média</h3><p>100+ posts créés, audit et plan SEO, puis en freelance : media planning DOOH et pitchs de plateformes.</p></div>
   </div>
   <div class="edu">
