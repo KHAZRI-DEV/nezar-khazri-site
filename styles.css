@@ -365,3 +365,4 @@ h2 em{font-size:1.08em}
 .mimg{aspect-ratio:1484/1060;border-radius:20px}
 .mini>div:last-child{padding:6px 14px 0}
 @media (max-width:760px){.lang{height:38px}.lang b,.lang span{height:32px;min-width:32px}}
+.lg.wm img[alt="Screaming Frog"]{max-width:190px;height:34px}

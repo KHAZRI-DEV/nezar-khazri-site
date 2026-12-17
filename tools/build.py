@@ -83,7 +83,7 @@ CASES = [
 TOOLS = {'ga': ('tools/ga', 'Google Analytics'), 'hotjar': ('tools/hotjar', 'Hotjar'), 'shopify': ('tools/shopify', 'Shopify'), 'n8n': ('tools/n8n', 'n8n'),
  'whatsapp': ('tools/whatsapp', 'API WhatsApp'), 'meta': ('tools/meta', 'Meta'), 'tiktok': ('tools/tiktok', 'TikTok'), 'figma': ('logos/figma', 'Figma'),
  'semrush': ('logos/semrush', 'Semrush'), 'gtmetrix': ('logos/gtmetrix', 'GTmetrix'), 'radarly': ('logos/radarly', 'Radarly'), 'trajaan': ('logos/trajaan', 'Trajaan'),
- 'googletrends': ('logos/googletrends', 'Google Trends'), 'baidu': ('logos/baidu', 'Baidu'), 'looker': ('logos/looker', 'Looker Studio'), 'hubspot': ('logos/hubspot', 'HubSpot')}
+ 'googletrends': ('logos/googletrends', 'Google Trends'), 'baidu': ('logos/baidu', 'Baidu'), 'looker': ('logos/looker', 'Looker Studio'), 'hubspot': ('logos/hubspot', 'HubSpot'), 'gtm': ('logos/gtm', 'Google Tag Manager'), 'screamingfrog': ('logos/screamingfrog', 'Screaming Frog')}
 CERTS = [  # featured first
  ('anthropic-ai-fluency', 'AI Fluency: Framework & Foundations', 'Anthropic', None, True),
  ('anthropic-claude-101', 'Claude 101', 'Anthropic', None, True),
@@ -289,7 +289,7 @@ def index():
   {stackrow('Data &amp; analytics', 'Mesurer, croiser les sources, décider.', ['ga', 'looker', 'hotjar', 'radarly', 'trajaan', 'googletrends', 'baidu'])}
   {stackrow('E-commerce &amp; CRM', 'Parcours d\'achat, fiches produit, relation client.', ['shopify', 'hubspot'])}
   {stackrow('Automatisation &amp; tracking', 'Faire circuler la donnée, sans tâches manuelles.', ['n8n', 'whatsapp', 'meta', 'tiktok'])}
-  {stackrow('SEO, web &amp; UX', 'Être trouvé, être compris.', ['semrush', 'gtmetrix', 'figma'])}
+  {stackrow('SEO, web &amp; UX', 'Être trouvé, être compris.', ['semrush', 'screamingfrog', 'gtm', 'gtmetrix', 'figma'])}
 </div></section>
 
 <section class="band" id="certs"><div class="wrap">
