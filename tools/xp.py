@@ -101,7 +101,7 @@ def home_unitech():
       <a class="more" href="cas/{U_SLUG}.html#{m['id']}">{t('Explorer ce cas', 'Explore this case')} →</a></div>'''
     pans = ''.join(pan(i, m) for i, (m, *_ ) in enumerate(E))
     return f'''<article class="feat x-uni rv" id="unitech">
-    <div class="ftext"><img src="{A}/logos/unitech.webp" alt="Unitech" class="blogo"><span class="cat">{t('Chef de Projet Data Marketing', 'Data Marketing Project Manager')} · 2025–2026</span>
+    <div class="ftext"><img src="{A}/logos/unitech-logo.webp" alt="Unitech" class="blogo"><span class="cat">{t('Chef de Projet Data Marketing', 'Data Marketing Project Manager')} · 2025–2026</span>
       <h3>{t('Du brief client au lancement, piloter des stratégies marketing et digitales orientées croissance.', 'From client brief to launch, running marketing and digital strategies built for growth.')}</h3></div>
     <div class="x-uni-t"><p>{t("Au sein d'un cabinet de conseil en marketing et technologie, j'ai accompagné des entreprises de différents secteurs sur leurs enjeux d'acquisition, de fidélisation, de performance e-commerce et de digitalisation.", 'In a marketing and technology consultancy, I supported companies from different sectors on acquisition, retention, e-commerce performance and digitisation.')}</p>
       <p>{t("Du cadrage au déploiement, j'intervenais sur l'analyse des problématiques business, la définition des stratégies, la coordination des équipes et le suivi des performances.", 'From scoping to rollout, I worked on business diagnosis, strategy, team coordination and performance tracking.')}</p>
@@ -224,7 +224,7 @@ def expertise():
 
 # ---------- accueil : parcours ----------
 def timeline():
-    J = [('unitech', 'Unitech', ('Oct. 2025 → sept. 2026', 'Oct. 2025 → Sept. 2026'), 'Paris', ('Chef de Projet Data Marketing', 'Data Marketing Project Manager'), ("Conseil en marketing, data et digital : diagnostic, stratégie, coordination et suivi des performances.", 'Marketing, data and digital consulting: diagnosis, strategy, coordination and performance tracking.'), f'cas/{U_SLUG}.html'),
+    J = [('unitech-logo', 'Unitech', ('Oct. 2025 → sept. 2026', 'Oct. 2025 → Sept. 2026'), 'Paris', ('Chef de Projet Data Marketing', 'Data Marketing Project Manager'), ("Conseil en marketing, data et digital : diagnostic, stratégie, coordination et suivi des performances.", 'Marketing, data and digital consulting: diagnosis, strategy, coordination and performance tracking.'), f'cas/{U_SLUG}.html'),
          ('vuarnet_black', 'Vuarnet', ('Oct. 2024 → sept. 2025', 'Oct. 2024 → Sept. 2025'), 'Paris', ('Chef de Projet Marketing et E-commerce', 'Marketing & E-commerce Project Manager'), ('Acquisition, merchandising, conversion, CRM et fidélisation. −76,7 % de retours sur un modèle.', 'Acquisition, merchandising, conversion, CRM and retention. −76.7% returns on one model.'), f'cas/{V.SLUG}.html'),
          ('dynvibe', 'Dynvibe', ('Avr. → sept. 2024', 'Apr. → Sept. 2024'), 'Bordeaux', ('Assistant Chef de Projet Marketing & Sales', 'Assistant Marketing & Sales Project Manager'), ('Consumer Intelligence et stratégie marketing : études internationales sur 8 marchés, puis croissance B2B.', 'Consumer intelligence and marketing strategy: international studies in 8 markets, then B2B growth.'), f'cas/{D_SLUG}.html'),
          ('marcomedge', 'Marcom Edge', ('Mars → août 2023 · freelance 2026', 'Mar. → Aug. 2023 · freelance 2026'), 'Casablanca', ('Assistant Chef de Projet Marketing & Communication', 'Assistant Marketing & Communication Project Manager'), ('Campagnes intégrées, social media, influence, street marketing et événementiel.', 'Integrated campaigns, social media, influence, street marketing and events.'), f'cas/{M_SLUG}.html')]
@@ -249,7 +249,7 @@ METH = [(('Comprendre le brief', 'Understand the brief'), ('Ce que le client dem
 def u_hero():
     ph = ''.join(f'<a href="#{m["id"]}" class="g{i}">{img("../", n, "", True, lazy=False).replace("<img ", f"<img style={chr(34)}object-position:{m["pos"]}{chr(34)} ")}<span>{t(*m["sec"])}</span></a>' for i, (m, n) in enumerate([(MIS[0], 'primor'), (MIS[2], 'salomon-trail'), (MIS[1], 'typology'), (MIS[4], 'maisons-du-monde'), (MIS[3], 'blue-bottle')]))
     return f'''<section class="x-uhero"><div class="wrap"><a class="back" href="../#work">← {t('Tous les projets', 'All projects')}</a>
-  <div class="cmeta"><img src="../{A}/logos/unitech.webp" alt="Unitech" class="blogo"><span>{t('Chef de Projet Data Marketing', 'Data Marketing Project Manager')} · {t('Oct. 2025 → sept. 2026', 'Oct. 2025 → Sept. 2026')} · Paris</span></div>
+  <div class="cmeta"><img src="../{A}/logos/unitech-logo.webp" alt="Unitech" class="blogo"><span>{t('Chef de Projet Data Marketing', 'Data Marketing Project Manager')} · {t('Oct. 2025 → sept. 2026', 'Oct. 2025 → Sept. 2026')} · Paris</span></div>
   <h1>{t('Du brief au lancement :', 'From brief to launch:')} <em>{t('dans les coulisses du conseil marketing et digital.', 'inside marketing and digital consulting.')}</em></h1>
   <p class="sub">{t("Un cabinet qui réunit marketing et technologie. Des secteurs différents, une même question : quel problème business faut-il vraiment résoudre ?", 'A consultancy where marketing meets technology. Different sectors, one question: which business problem really needs solving?')}</p>
   <div class="x-mos">{ph}</div>
