@@ -6,7 +6,7 @@
 .x-wm{font-size:24px;letter-spacing:-.03em;font-weight:700}
 .x-hon{max-width:820px}
 .mcv{display:none}
-.r-totalenergies{height:52px!important}.r-carrefour,.r-decathlon{height:24px!important}:is(.r-nestle,.r-nespresso,.r-royalairmaroc,.r-pampers){height:46px!important}
+.r-totalenergies{height:52px!important}.r-carrefour,.r-decathlon,.r-inwi{height:24px!important}:is(.r-nestle,.r-nespresso,.r-royalairmaroc,.r-pampers,.r-pringles){height:46px!important}
 
 /* hero */
 .hero.x-hero{padding-top:124px}.x-hero h1{margin-top:20px;font-size:clamp(56px,8.2vw,122px)}
