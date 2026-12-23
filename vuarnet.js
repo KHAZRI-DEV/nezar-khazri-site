@@ -55,8 +55,10 @@
     let on = false; new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) up(); }).observe($('.vjl')); let q = 0; addEventListener('scroll', () => { if (on && !q) q = requestAnimationFrame(() => { q = 0; up(); }); }, { passive: true }); up(); }
 
   // ---- chapter rail ----
-  { const nav = $('.vrail'), as = $$('a', nav), secs = as.map(a => $(a.getAttribute('href'))); let cur = -1, q = 0;
-    const up = () => { q = 0; const m = innerHeight * .45; let c = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= m) c = i; }); const end = secs[6].getBoundingClientRect().bottom < m; nav.classList.toggle('show', c >= 0 && !end); if (c !== cur) { cur = c; as.forEach((a, i) => { a.classList.toggle('on', i === c); i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); } };
+  { const nav = $('.vrail'), as = $$('a', nav), secs = as.map(a => $(a.getAttribute('href'))); let cur = -1, q = 0; const ctl = $$('main button,main input,main a,main summary');
+    // the bar steps aside whenever it would cover a control
+    const hit = () => { const w = nav.offsetWidth / 2 + 8, x = innerWidth / 2, y = innerHeight - 78; return !$(':focus-visible', nav) && ctl.some(e => { const r = e.getBoundingClientRect(); return r.width && r.bottom > y && r.top < innerHeight && r.right > x - w && r.left < x + w; }); };
+    const up = () => { q = 0; const m = innerHeight * .45; let c = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= m) c = i; }); const end = secs[6].getBoundingClientRect().bottom < m; nav.classList.toggle('show', c >= 0 && !end && !hit()); if (c !== cur) { cur = c; as.forEach((a, i) => { a.classList.toggle('on', i === c); i === c ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); } };
     addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(up); }, { passive: true }); up();
     $$('button', nav).forEach(b => b.addEventListener('click', () => { const s = secs[Math.max(0, Math.min(6, cur + +b.dataset.d))]; s.scrollIntoView(); })); }
 
@@ -70,8 +72,9 @@
     seg.forEach((b, j) => b.addEventListener('click', () => { p = j; press(seg, j); box.classList.toggle('tt', !!j); ph.classList.toggle('tt', !!j); show(); })); show(); }
 
   // ---- 02 weather ----
-  { const box = $('#d2'), tabs = $$('[role=tab]', box), pins = $$('.pin', box), fl = $$('#f2 li'), pl = player(), sky = $('.sky', box), pb = $('[data-pause]', box); let i = 0, vis = false, raf = 0, T = 0;
-    const flow = () => { fl.forEach(l => l.classList.remove('on')); pb.textContent = D.ui.pause; pl.run(fl.map((l, k) => [k ? 650 : 150, () => l.classList.add('on')])); };
+  { const box = $('#d2'), tabs = $$('[role=tab]', box), pins = $$('.pin', box), fl = $$('#f2 li'), pl = player(), sky = $('.sky', box), pb = $('[data-pause]', box); let i = 0, vis = false, raf = 0, T = 0, auto = !reduce;
+    const label = () => { pb.textContent = auto ? D.ui.pause : D.ui.play; };
+    const flow = () => { fl.forEach(l => l.classList.remove('on')); label(); pl.run(fl.map((l, k) => [k ? 650 : 150, () => l.classList.add('on')])); };
     const pick = (k, focus) => { i = k; const c = D.d2[k]; press(tabs, k, 'aria-selected'); tabs.forEach((t, j) => { t.tabIndex = j === k ? 0 : -1; }); if (focus) tabs[k].focus(); pins.forEach(p => p.classList.toggle('on', +p.dataset.c === k)); pins.find(p => +p.dataset.c === k).parentNode.append(pins.find(p => +p.dataset.c === k));
       fill(box, { n: c.n, w: c.w, uv: c.uv, tc: (c.tc < 0 ? '−' : '') + Math.abs(c.tc) + ' °C', p: c.p, l: c.l, s: c.s, o: c.o }); $('.uv', box).style.setProperty('--u', c.uv * 9 + '%');
       with3d('weather', v => v.set({ tint: c.tint, env: c.env, ry: [-.35, .4, -.2, .55, -.5][k], rx: .08 + k % 2 * .08 })); paint(); flow(); };
@@ -82,9 +85,11 @@
         else if (k === 'sea') { ctx.fillStyle = `rgba(140,200,240,${s * .55})`; const l = 18 + s * 46; ctx.fillRect(x * w + Math.sin(T * .8 + y * 9) * 14, h * (.55 + y * .45), l, 2); }
         else { ctx.strokeStyle = `rgba(255,${k === 'heat' ? 120 : 190},${k === 'heat' ? 70 : 110},${s * .32})`; ctx.lineWidth = 1.5; ctx.beginPath(); const y0 = h * y; for (let q = 0; q <= 6; q++) { const X = x * w + q * 12, Y = y0 + (k === 'heat' ? Math.sin(q * 1.1 + T * 2 + x * 9) * 5 : -q * 7); q ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); } } };
     const loop = () => { raf = 0; if (!vis || reduce || pl.paused) return; T += .033; paint(); raf = requestAnimationFrame(loop); }; new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) loop(); }).observe(sky);
-    tabs.forEach((b, k) => { b.addEventListener('click', () => pick(k)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((k + d + 5) % 5, true); } }); });
-    pins.forEach(p => p.addEventListener('click', () => pick(+p.dataset.c)));
-    pb.addEventListener('click', () => { pl.pause(!pl.paused); pb.textContent = pl.paused ? D.ui.play : D.ui.pause; if (!pl.paused && !raf) loop(); });
+    // cities rotate on their own until someone chooses one: that choice stays until another choice or "play"
+    const hand = (k, f) => { auto = false; pick(k, f); if (!raf) loop(); }; setInterval(() => { if (auto && vis && !pl.paused) pick((i + 1) % 5); }, 7000);
+    tabs.forEach((b, k) => { b.addEventListener('click', () => hand(k)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); hand((k + d + 5) % 5, true); } }); });
+    pins.forEach(p => p.addEventListener('click', () => hand(+p.dataset.c)));
+    pb.addEventListener('click', () => { auto = !auto; pl.pause(!auto); label(); if (auto) { pick((i + 1) % 5); if (!raf) loop(); } });
     $('[data-re]', box).addEventListener('click', () => { flow(); if (!raf) loop(); }); pick(0); pl.stop(); fl.forEach(l => l.classList.remove('on')); seen($('#f2'), flow, .5); }
 
   // ---- 03 A/B ----

@@ -10,11 +10,11 @@
 
   // counters
   const count = el => {
-    const n = +el.dataset.count, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    const n = +el.dataset.count, dec = (el.dataset.count.split(".")[1] || "").length, fr = document.documentElement.lang !== "en", pre = el.dataset.pre || '', suf = el.dataset.suf || '';
     if (reduce) return;
     const t0 = performance.now(), d = 1600;
     const step = t => {
-      const p = Math.min(1, (t - t0) / d), v = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      const p = Math.min(1, (t - t0) / d), x = (n * (1 - Math.pow(1 - p, 3))).toFixed(dec), v = fr ? x.replace(".", ",") : x;
       el.textContent = pre + v + suf; if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

@@ -1,6 +1,9 @@
 import os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vuarnet as V
+# CV : remplacer simplement les deux PDF dans /cv, sous ces noms
+V.CV = {'fr': 'Nezar-Khazri-CV-FR.pdf', 'en': 'Nezar-Khazri-CV-EN.pdf'}
+import xp as X, xp2 as X2
 OUT = '/home/user/nezar-site'
 DOMAIN = 'https://nezar-khazri.vercel.app'  # remplacer par le domaine final
 A = 'assets'
@@ -9,13 +12,13 @@ e = lambda s: html.escape(s, quote=True)
 # ---------- DATA ----------
 CASES = [
  dict(slug='dynvibe-refonte-site-linkedin', brand='dynvibe', cat='Web · Growth · LinkedIn', year='2024', img='dyn-hero',
-  title="Refonte du site et stratégie LinkedIn : de l'expertise invisible à 4 nouveaux clients par mois",
+  title="Refonte du site et stratégie LinkedIn : rendre une expertise visible",
   short="Un site qui n'expliquait pas l'offre. Audit, benchmark, refonte UX/UI sur Figma, puis une stratégie LinkedIn.",
-  kpis=[('+34 %', 'de trafic sur le site'), ('127 K', 'impressions LinkedIn'), ('+27 %', 'de leads'), ('4', 'nouveaux clients / mois')],
+  kpis=[('+34 %', 'de trafic sur le site'), ('127 K', 'impressions au plus haut, sur une publication'), ('+27 %', 'de leads qualifiés'), ('≈ 4', 'nouveaux clients B2B / mois, avec les commerciaux')],
   ctx="Dynvibe est une agence de social intelligence. En arrivant sur son site, on comprenait qu'il s'agissait d'une agence d'études, mais pas ce qu'elle fait exactement. Je l'ai repéré dès mon arrivée, dès le premier titre de la page d'accueil.",
   obs="Les clients arrivés par le site le confirmaient : à la première visite, ils ne comprenaient pas l'offre. Google Analytics montrait des sessions courtes (19 s en organic social, 50 s en organique), un faible engagement et un problème d'indexation de la page d'accueil.",
   steps=[('Diagnostic', "Google Analytics, enquête clients, benchmark (Spate, Semantiweb), diagramme d'Ishikawa."), ('Contenu', "Écrit avec les sales, le marketing et la direction générale, produit par produit."), ('Design', "Wireframes puis prototype UX/UI sur Figma, desktop et mobile, intégré avec l'équipe tech."), ('Acquisition', "Une stratégie LinkedIn pour amener des prospects qualifiés vers le nouveau site.")],
-  res="Après la refonte et la stratégie LinkedIn : +34 % de trafic, 127 000 impressions LinkedIn, +27 % de leads et 4 nouveaux clients par mois.",
+  res="Après la refonte et la stratégie LinkedIn : +34 % de trafic, un pic à 127 000 impressions sur une publication LinkedIn, +27 % de leads qualifiés et une contribution à environ 4 nouveaux clients B2B par mois, aux côtés de l'équipe commerciale.",
   gallery=['dyn-newold', 'dyn-ga', 'dyn-ishikawa', 'dyn-proto'], tools=['ga', 'figma', 'semrush']),
  dict(slug='zara-rewear-commerce-circulaire', brand=None, cat='Concept produit · E-commerce circulaire', year='', img='zara-dashboard',
   title="Zara Rewear : une app et un dashboard pour donner une seconde vie aux vêtements",
@@ -30,9 +33,9 @@ CASES = [
  dict(slug='vuarnet-reduction-retours-produit', brand='vuarnet_black', custom=True,
   title="De l'acquisition à la fidélisation : repenser l'expérience e-commerce chez Vuarnet",
   short="Chef de Projet Marketing et E-commerce chez Vuarnet : acquisition, merchandising, conversion, CRM et IA. −76,7 % de retours sur un modèle de lunettes."),
- dict(slug='consumer-insights-social-listening', brand='dynvibe', cat='Data · Consumer insights', year='2024', img=None,
-  title="Comprendre les consommateurs dans leur contexte culturel, sur 8 pays",
-  short="Social listening et données de recherche pour 39+ marques, de L'Oréal à Ubisoft.",
+ dict(slug='consumer-insights-social-listening', page='dyn', brand='dynvibe', cat='Data · Consumer insights', year='2024', img=None,
+  title="Dynvibe : Consumer Intelligence et stratégie marketing",
+  short="Quatre études internationales de social listening sur huit marchés, et la croissance B2B de Dynvibe.",
   kpis=[('39+', 'marques'), ('8', 'pays'), ('7', 'secteurs')],
   ctx="Dynvibe aide les équipes marketing à comprendre comment les consommateurs parlent d'une marque, d'un produit ou d'un usage.",
   obs="Une mention seule ne dit rien : il faut comprendre dans quelle situation elle apparaît, et si une tendance est partagée ou locale.",
@@ -67,6 +70,13 @@ CASES = [
   res="Une proposition commerciale complète, du DOOH à l'activation en club.",
   gallery=['fitnesspark', 'fitnesspark-50'], tools=[]),
 ]
+CASES = [dict(slug=X.U_SLUG, page='uni', brand='unitech', title="Unitech : conseil en marketing, data et digital", short="Chef de Projet Data Marketing : méthode de conseil, six problématiques business et leurs démonstrations interactives.")] + CASES + [
+ dict(slug=X.M_SLUG, page='mar', brand='marcomedge', title="Marcom Edge : stratégie de marque et communication intégrée", short="Du brief à l'activation : gestion de projet 360°, social media, influence, street marketing et intelligence culturelle.")]
+# ordre obligatoire des expériences, puis les études détaillées rattachées
+MAIN = [X.U_SLUG, V.SLUG, X.D_SLUG, X.M_SLUG, 'zara-rewear-commerce-circulaire']
+NAMES = dict(zip(MAIN, [('Unitech', ('Conseil marketing, data et digital', 'Marketing, data and digital consulting')), ('Vuarnet', ("E-commerce et expérience client", 'E-commerce and customer experience')), ('Dynvibe', ('Consumer Intelligence et stratégie marketing', 'Consumer intelligence and marketing strategy')), ('Marcom Edge', ('Stratégie de marque et communication intégrée', 'Brand strategy and integrated communication')), ('Zara Rewear', ('Innovation produit, projet conceptuel', 'Product innovation, concept project'))]))
+NEXT = {a: b for a, b in zip(MAIN, MAIN[1:] + MAIN[:1])}
+SUB = {'dynvibe-refonte-site-linkedin': (X.D_SLUG, 'Dynvibe', X.M_SLUG), 'creation-contenu-reseaux-sociaux': (X.M_SLUG, 'Marcom Edge', 'audit-seo-plan-action'), 'audit-seo-plan-action': (X.M_SLUG, 'Marcom Edge', 'fitness-park-media-network'), 'fitness-park-media-network': (X.M_SLUG, 'Marcom Edge', 'zara-rewear-commerce-circulaire')}
 TOOLS = {'ga': ('tools/ga', 'Google Analytics'), 'hotjar': ('tools/hotjar', 'Hotjar'), 'shopify': ('tools/shopify', 'Shopify'), 'n8n': ('tools/n8n', 'n8n'),
  'klaviyo': ('logos/klaviyo', 'Klaviyo'), 'claude': ('logos/claude', 'Claude'), 'slack': ('logos/slack', 'Slack'), 'meta': ('tools/meta', 'Meta'), 'tiktok': ('tools/tiktok', 'TikTok'), 'figma': ('logos/figma', 'Figma'),
  'semrush': ('logos/semrush', 'Semrush'), 'gtmetrix': ('logos/gtmetrix', 'GTmetrix'), 'radarly': ('logos/radarly', 'Radarly'), 'trajaan': ('logos/trajaan', 'Trajaan'),
@@ -88,9 +98,9 @@ MARKETS = [(48.9, 2.35), (39.9, 116.4), (37.6, 127.0), (40.7, -74.0), (-23.5, -4
 # ---------- PARTS ----------
 def head(title, desc, path, depth=0):
     r = '../' * depth; url = DOMAIN + path
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Nezar Khazri", "jobTitle": "Marketing digital, data & e-commerce", "url": DOMAIN,
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Nezar Khazri", "jobTitle": "Chef de Projet Marketing Digital & Data", "url": DOMAIN,
           "sameAs": ["https://www.linkedin.com/in/nezar-khazri/"], "alumniOf": ["ESCA École de Management", "INSEEC"],
-          "knowsAbout": ["Marketing digital", "Data marketing", "E-commerce", "SEO", "Marketing automation", "Consumer insights"]}
+          "knowsAbout": ["Marketing digital", "Data marketing", "E-commerce", "Consumer intelligence", "CRM", "SEO"]}
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -98,11 +108,11 @@ def head(title, desc, path, depth=0):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}"><link rel="alternate" hreflang="fr" href="{url}"><link rel="alternate" hreflang="en" href="{DOMAIN}/en{path}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{DOMAIN}/{A}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{DOMAIN}/{A}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}{A}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}styles.css">
+<link rel="stylesheet" href="{r}styles.css"><link rel="stylesheet" href="{r}vuarnet.css"><link rel="stylesheet" href="{r}xp.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -114,15 +124,15 @@ def nav(depth=0, alt=''):
     r = '../' * depth; h = r
     return f'''<header class="nav">
   <a class="logo" href="{r or './'}" aria-label="Accueil"><img src="{r}{A}/logos/nezart_black.webp" alt="Nezart" width="104" height="35"></a>
-  <nav class="links" aria-label="Navigation principale"><a href="{h}#results">Résultats</a><a href="{h}#work">Projets</a><a href="{h}#lab">Lab</a><a href="{h}#stack">Stack</a><a href="{h}#certs">Certifications</a><a href="{h}#path">Parcours</a></nav>
-  <div class="nav-r"><a class="lang" href="{alt}" hreflang="en" aria-label="English version"><b>FR</b><span>EN</span></a><a class="btn line sm" href="{r}cv/nezar-khazri-cv.pdf" download>CV ↓</a><a class="btn dark sm" href="{h}#contact">Contact ↗</a></div>
+  <nav class="links" aria-label="Navigation principale"><a href="{h}#results">Résultats</a><a href="{h}#work">Projets</a><a href="{h}#stack">Expertises</a><a href="{h}#lab">Lab</a><a href="{h}#certs">Certifications</a><a href="{h}#path">Parcours</a><a class="mcv" href="{r}cv/{V.CV["fr"]}" download>Télécharger mon CV ↓</a></nav>
+  <div class="nav-r"><a class="lang" href="{alt}" hreflang="en" aria-label="English version"><b>FR</b><span>EN</span></a><a class="btn line sm" href="{r}cv/{V.CV["fr"]}" download>CV ↓</a><a class="btn dark sm" href="{h}#contact">Contact ↗</a></div>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 '''
 
 def footer(depth=0):
     r = '../' * depth
-    return f'''<footer class="footer"><img src="{r}{A}/logos/nezart_white.webp" alt="Nezart" width="104" height="35"><span>© 2026 Nezar Khazri · Marketing digital, data &amp; e-commerce</span><a href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com</a></footer>
+    return f'''<footer class="footer"><img src="{r}{A}/logos/nezart_white.webp" alt="Nezart" width="104" height="35"><span>© 2026 Nezar Khazri · Marketing, data &amp; digital</span><a href="{r}cv/{V.CV["fr"]}" download>CV ↓</a><a href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com</a></footer>
 <script src="{r}main.js" defer></script>
 </body></html>
 '''
@@ -153,61 +163,38 @@ def bi(key, fn, *a):
 C = {c['slug'].split('-')[0]: c for c in CASES}
 
 def index():
-    kp = [('34', '+', ' %', 'de trafic sur le site', 'Refonte · Dynvibe'), ('127', '', ' K', 'impressions LinkedIn', 'Stratégie LinkedIn · Dynvibe'),
-          ('27', '+', ' %', 'de leads', 'Refonte + LinkedIn · Dynvibe'), ('4', '', '', 'nouveaux clients par mois', 'Refonte + LinkedIn · Dynvibe'),
-          ('39', '', '+', 'marques étudiées', 'Social intelligence · 8 pays'), ('100', '', '+', 'posts créés', 'Coca-Cola, Pringles, Cepsa…')]
-    kh = ''.join(f'<div class="kpi rv"><b data-count="{n}" data-pre="{p}" data-suf="{s}">{p}{n}{s}</b><span>{l}</span><small>{src}</small></div>' for n, p, s, l, src in kp)
-    lgs = ['vuarnet_black', 'loreal', 'cocacola', 'ubisoft', 'sanofi', 'laneige', 'bonduelle', 'twinings', 'totalenergies', 'gillette', 'cepsa', 'fitnesspark', 'nuxe', 'carrefour', 'dynvibe', 'marcomedge']
-    lg = ''.join(f'<img src="{A}/logos/{l}.webp" alt="{l}">' for l in lgs)
+    lgs = ['vuarnet_black', 'loreal', 'cocacola', 'ubisoft', 'sanofi', 'laneige', 'bonduelle', 'twinings', 'totalenergies', 'gillette', 'cepsa', 'fitnesspark', 'nuxe', 'carrefour', 'danone', 'nespresso', 'royalairmaroc', 'decathlon', 'cashplus', 'nestle', 'pampers']
+    lgn = dict(vuarnet_black='Vuarnet', loreal="L'Oréal", cocacola='Coca-Cola', totalenergies='TotalEnergies', fitnesspark='Fitness Park', royalairmaroc='Royal Air Maroc', cashplus='Cash Plus', nestle='Nestlé')
+    lg = ''.join(f'<img src="{A}/logos/{l}.webp" alt="{lgn.get(l, l.capitalize())}" class="r-{l}">' for l in lgs)
     posts = ''.join(f'<figure class="post{" vid" if p == "VIDEO" else ""}" style="--i:{i}">' + (video() if p == 'VIDEO' else f'<img src="{A}/posts/{p}.webp" alt="Post {lab}">') + f'<figcaption>{lab}</figcaption></figure>'
                     for i, (p, lab) in enumerate([('cocacola-aid', 'Coca-Cola Maroc · Aïd'), ('pringles-cheese-onion', 'Pringles Maroc · Cheese & Onion'), ('pringles-passport', 'Pringles Maroc · Passport'), ('VIDEO', 'Coca-Cola Maroc · Ultimate'), ('cepsa-siege', 'Cepsa Maroc · Prévention'), ('wecasa-post', 'WeCasablanca')]))
-    def stackrow(title, sub, keys):
-        return f'<div class="srow rv"><div><h3>{title}</h3><p>{sub}</p></div><div class="logos">' + ''.join((f'<span class="lg wm"><img src="{A}/{TOOLS[k][0]}.webp" alt="{TOOLS[k][1]}"></span>' if TOOLS[k][0].startswith('logos/') else f'<span class="lg"><img src="{A}/{TOOLS[k][0]}.webp" alt=""><i>{TOOLS[k][1]}</i></span>') for k in keys) + '</div></div>'
     def cert(c, big):
         f, t, org, url, _ = c
         a = f'<a href="{url}" target="_blank" rel="noopener">Vérifier ↗</a>' if url else '<span class="nv">Certificat Anthropic</span>'
         return f'<article class="cert {"big" if big else ""} rv"><div class="cimg"><img src="{A}/certs/{f}.webp" alt="Certificat {e(t)}" loading="lazy"></div><div class="cinfo"><small>{org}</small><h3>{e(t)}</h3>{a}</div></article>'
     feat = ''.join(cert(c, True) for c in CERTS if c[4])
     rest = ''.join(cert(c, False) for c in CERTS if not c[4])
-    p = head('Nezar Khazri · Marketing digital, data & e-commerce', "Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, +27 % de leads, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.", '/')
+    p = head('Nezar Khazri · Chef de Projet Marketing Digital & Data', "Marketing, data et digital : conseil, e-commerce, Consumer Intelligence et communication de marque. Études de cas interactives, résultats mesurés, disponible en CDI.", '/')
     p += nav(0, 'en/index.html')
     p += f'''<main id="main">
-<section class="hero">
-  <div class="pill"><span class="live"></span>Disponible en CDI · France &amp; international</div>
-  <h1>Marketing digital,<br><em>data &amp; e-commerce.</em></h1>
-  <p class="sub">Je transforme la donnée client en décisions qui font croître le business : des sites qui convertissent, des contenus qui génèrent des leads, des workflows qui tournent seuls.</p>
-  <div class="ctas"><a class="btn dark" href="#work">Voir les projets →</a><a class="btn line" href="cv/nezar-khazri-cv.pdf" download>Télécharger le CV ↓</a></div>
-  <div class="stage" aria-hidden="true">
-    <div class="tile t1"><img src="{A}/img/zara-dashboard.webp" alt=""></div>
-    <div class="tile t2"><img src="{A}/img/dyn-hero.webp" alt=""></div>
-    <div class="tile t3"><img src="{A}/posts/cocacola-aid.webp" alt=""></div>
-    <div class="tile t4"><img src="{A}/img/vuarnet.webp" alt=""></div>
-    <div class="tile t5"><img src="{A}/img/zara-mobile-home.webp" alt=""></div>
-  </div>
-  <div class="fcard f1"><b>+34 %</b><span>de trafic après la refonte du site</span></div>
-  <div class="fcard f2"><b>127 K</b><span>impressions LinkedIn</span></div>
-  <div class="fcard f3"><b>+27 %</b><span>de leads · 4 clients / mois</span></div>
-  <div class="fcard f4"><b>39+</b><span>marques analysées · 8 pays</span></div>
-</section>
+{bi('hero', X.hero)}
 
-<section class="trust"><p>Marques et clients</p><div class="marquee"><div class="track">{lg}{lg}</div></div></section>
+<section class="trust"><p>Marques et références</p><div class="marquee"><div class="track">{lg}{lg}</div></div></section>
 
 <section class="dark band" id="results"><div class="wrap">
-  <div class="head rv"><span class="kick">Résultats</span><h2>Des chiffres réels,<br><em>et la méthode derrière.</em></h2></div>
-  <div class="kpis">{kh}</div>
+  {bi('results', X.results)}
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head rv"><span class="kick">Projets</span><h2>Des projets réels,<br><em>de l'insight au résultat.</em></h2></div>
+  <div class="head rv"><span class="kick">Projets</span><h2>Quatre expériences,<br><em>et un concept.</em></h2></div>
 
-  <article class="feat rv">
-    <div class="ftext">{logo('dynvibe')}<span class="cat">Web · Growth · LinkedIn · 2024</span>
-      <h3>Refonte du site et stratégie LinkedIn : de l'expertise invisible à 4 nouveaux clients par mois.</h3>
-      <p>Le site n'expliquait pas l'offre. J'ai mené le projet de A à Z : Google Analytics, enquête clients, benchmark, refonte UX/UI sur Figma, puis une stratégie LinkedIn.</p>
-      <div class="mk"><div><b>+34 %</b><span>trafic</span></div><div><b>127 K</b><span>impressions</span></div><div><b>+27 %</b><span>leads</span></div><div><b>4</b><span>clients / mois</span></div></div>
-      <a class="btn dark" href="{link(C['dynvibe'])}">Lire l'étude de cas →</a></div>
-    <div class="fvis tilt">{laptop(f'{A}/img/dyn-hero.webp')}<div class="chip c-a">Sessions 19 s → refonte</div><div class="chip c-b">+27 % leads</div></div>
-  </article>
+  {bi('huni', X.home_unitech)}
+
+  {bi('hvu', X.home_vuarnet)}
+
+  {bi('hdyn', X.home_dynvibe)}
+
+  {bi('hmar', X.home_marcom, '@@FAN@@').replace('@@FAN@@', posts)}
 
   <article class="feat dark-feat flipx rv" id="zara">
     <div class="ftext"><span class="zara-mark">ZARA · REWEAR</span><span class="cat">Concept produit · E-commerce circulaire</span>
@@ -218,35 +205,19 @@ def index():
       <small class="disc">Projet conceptuel, non affilié à Zara. Données prototype.</small></div>
     <div class="fvis zara-vis">{laptop(f'{A}/img/zara-dashboard.webp', 'zl')}{phone(f'{A}/img/zara-mobile-home.webp', 'zp')}</div>
   </article>
+</div></section>
 
-  {bi('vuhome', V.home)}
+<section class="band" id="method"><div class="wrap">
+  <div class="head rv"><span class="kick">Méthode</span><h2>Pas des tâches.<br><em>Une démarche.</em></h2></div>
+  <ol class="steps"><li class="rv"><b>Observer</b><span>Analytics, comportements, verbatims, recherches.</span></li><li class="rv"><b>Comprendre</b><span>Le parcours, le produit, le contexte du marché.</span></li><li class="rv"><b>Formuler</b><span>Une hypothèse : la cause, pas le symptôme.</span></li><li class="rv"><b>Tester</b><span>A/B tests, prototypes, variantes.</span></li><li class="rv hot"><b>Mesurer</b><span>Des KPIs fixés dès le départ.</span></li></ol>
+</div></section>
 
-  <article class="feat flipx rv" id="insights">
-    <div class="ftext">{logo('dynvibe')}<span class="cat">Data · Consumer insights · 2024</span>
-      <h3>Comprendre les consommateurs dans leur contexte culturel : 39+ marques, 8 pays.</h3>
-      <p>Social listening et données de recherche, décodés avec des analystes natifs, pour L'Oréal, Laneige, Sanofi, Ubisoft, Bonduelle et Twinings.</p>
-      <p class="tl-chips">{chips(['radarly', 'trajaan', 'googletrends', 'baidu'])}</p>
-      <a class="btn dark" href="{link(C['consumer'])}">Lire l'étude de cas →</a></div>
-    <div class="fvis globe-vis"><canvas id="globe" width="560" height="560" data-markets='{json.dumps(MARKETS)}' data-label="8 pays analysés"></canvas>
-      <div class="glogos"><img src="{A}/logos/loreal.webp" alt=""><img src="{A}/logos/sanofi.webp" alt=""><img src="{A}/logos/ubisoft.webp" alt=""><img src="{A}/logos/laneige.webp" alt=""></div></div>
-  </article>
-
-  <article class="feat posts-feat rv" id="content">
-    <div class="ftext">{logo('marcomedge')}<span class="cat">Contenu · Social media</span>
-      <h3>100+ posts créés pour Coca-Cola, Pringles, Cepsa et WeCasablanca.</h3>
-      <p>Des concepts pensés pour un moment (l'Aïd, une édition limitée, la prévention routière), en darija et en français, pilotés par KPI.</p>
-      <a class="btn dark" href="{link(C['creation'])}">Voir les posts →</a></div>
-    <div class="fvis fan">{posts}</div>
-  </article>
-
-  <div class="duo">
-    <a class="mini rv" href="{link(C['audit'])}"><div class="mimg"><img src="{A}/img/seo-audit.webp" alt="Audit SEO et plan d'action" loading="lazy"></div><div>{logo('marcomedge')}<h3>Audit SEO de 11 agences et plan d'action</h3><p>Semrush, maillage, balises, Open Graph, vitesse.</p><span class="go">Lire →</span></div></a>
-    <a class="mini rv" href="{link(C['fitness'])}"><div class="mimg"><img src="{A}/img/fitnesspark-bw.webp" alt="Écran Fitness Park en club" loading="lazy"></div><div>{logo('fitnesspark')}<h3>Fitness Park Media Network</h3><p>50 écrans, une audience active, une activation mesurée.</p><span class="go">Lire →</span></div></a>
-  </div>
+<section class="band soft" id="stack"><div class="wrap">
+  {bi('exp', X.expertise)}
 </div></section>
 
 <section class="dark band lab" id="lab"><div class="wrap">
-  <div class="head rv"><span class="kick">Lab · automatisation</span><h2>Des workflows qui<br><em>tournent seuls.</em></h2>
+  <div class="head rv"><span class="kick">Lab · marketing contextuel</span><h2>Le bon message,<br><em>au bon moment.</em></h2>
     <p>La météo change à Chamonix. n8n récupère la prévision, applique les règles, et Klaviyo envoie la bonne recommandation au bon segment. La mesure suit chaque événement.</p></div>
   <div class="flow" id="flow">
     <div class="node" data-n="0"><img src="{A}/tools/weatherapi.webp" alt=""><b>WeatherAPI</b><small>Prévision du jour</small><code class="evt">forecast · Chamonix · UV 8</code></div>
@@ -256,21 +227,7 @@ def index():
     <div class="node" data-n="2"><img src="{A}/logos/klaviyo.webp" alt="" class="wide"><b>Klaviyo</b><small>E-mail personnalisé</small><div class="bubble mailb" data-0="La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça." data-1="Grand soleil sur la baie : l'éblouissement en moins avec Blue Polarlynx." data-2="En altitude, la lumière change de catégorie. Découvrez la collection Glacier.">La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça.</div></div>
   </div>
   <div class="measure"><span class="ml">Mesure</span><span class="m" data-m="0"><img src="{A}/tools/ga.webp" alt="">GA4 · purchase</span><span class="m" data-m="1"><img src="{A}/tools/meta.webp" alt="">Meta · Purchase</span><span class="m" data-m="2"><img src="{A}/tools/tiktok.webp" alt="">TikTok · CompletePayment</span></div>
-  <div class="uses"><span>Marketing contextuel</span><span>Commandes correctrices</span><span>Fidélisation CRM</span><span>Clienteling VIP</span><span>Analyse des avis</span></div>
   <p class="labnote">Exemple animé, inspiré des workflows mis en place chez Vuarnet. <a href="{link(C['vuarnet'])}#ecosysteme">Lire l'étude de cas →</a></p>
-</div></section>
-
-<section class="band" id="method"><div class="wrap">
-  <div class="head rv"><span class="kick">Méthode</span><h2>Pas des tâches.<br><em>Une démarche.</em></h2></div>
-  <ol class="steps"><li class="rv"><b>Observer</b><span>Analytics, comportements, verbatims, recherches.</span></li><li class="rv"><b>Comprendre</b><span>Le parcours, le produit, le contexte du marché.</span></li><li class="rv"><b>Formuler</b><span>Une hypothèse : la cause, pas le symptôme.</span></li><li class="rv"><b>Tester</b><span>A/B tests, prototypes, variantes.</span></li><li class="rv hot"><b>Mesurer</b><span>Des KPIs fixés dès le départ.</span></li></ol>
-</div></section>
-
-<section class="band soft" id="stack"><div class="wrap">
-  <div class="head rv"><span class="kick">Stack</span><h2>Les outils,<br><em>groupés par usage.</em></h2></div>
-  {stackrow('Data &amp; analytics', 'Mesurer, croiser les sources, décider.', ['ga', 'looker', 'hotjar', 'radarly', 'trajaan', 'googletrends', 'baidu'])}
-  {stackrow('E-commerce &amp; CRM', 'Parcours d\'achat, fiches produit, relation client.', ['shopify', 'klaviyo', 'hubspot'])}
-  {stackrow('Automatisation &amp; tracking', 'Faire circuler la donnée, sans tâches manuelles.', ['n8n', 'claude', 'slack', 'meta', 'tiktok'])}
-  {stackrow('SEO, web &amp; UX', 'Être trouvé, être compris.', ['semrush', 'screamingfrog', 'gtm', 'gtmetrix', 'figma'])}
 </div></section>
 
 <section class="band" id="certs"><div class="wrap">
@@ -281,11 +238,7 @@ def index():
 
 <section class="band soft" id="path"><div class="wrap">
   <div class="head rv"><span class="kick">Parcours</span><h2>Expériences<br><em>et formation.</em></h2></div>
-  <div class="tl">
-    <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="{A}/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Chef de Projet Marketing et E-commerce</h3><p>Acquisition digitale, merchandising, optimisation de la conversion, CRM et fidélisation. −76,7 % de retours sur un modèle.</p></div>
-    <div class="rv"><time>Avr. → sept. 2024</time><img src="{A}/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Chef de Projet Marketing &amp; Sales</h3><p>Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, +27 % de leads.</p></div>
-    <div class="rv"><time>Mars → août 2023 · freelance 2026</time><img src="{A}/logos/marcomedge.webp" alt="Marcom Edge"><h3>Marketing digital, contenu, SEO &amp; média</h3><p>100+ posts créés, audit et plan SEO, puis en freelance : media planning DOOH et pitchs de plateformes.</p></div>
-  </div>
+  {bi('tl', X.timeline)}
   <div class="edu">
     <div class="rv"><img src="{A}/edu/inseec.webp" alt="INSEEC"><div><h3>MSc Data Marketing</h3><p>INSEEC · Paris</p></div></div>
     <div class="rv"><img src="{A}/edu/esca.webp" alt="ESCA"><div><h3>Master Digital Marketing &amp; Communication</h3><p>ESCA École de Management</p></div></div>
@@ -294,23 +247,29 @@ def index():
 
 <section class="dark band contact" id="contact"><div class="wrap">
   <span class="kick">Contact</span><h2>Parlons de votre prochain<br><em>problème business.</em></h2>
-  <p>Je cherche un CDI en marketing digital, data et e-commerce.</p>
-  <div class="ctas left"><a class="btn light" href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com ↗</a><a class="btn linel" href="https://www.linkedin.com/in/nezar-khazri/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn linel" href="tel:+33745248675">+33 7 45 24 86 75</a><a class="btn linel" href="cv/nezar-khazri-cv.pdf" download>CV ↓</a></div>
+  <p>Chef de Projet Marketing Digital &amp; Data, disponible en CDI.</p>
+  <div class="ctas left"><a class="btn light" href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com ↗</a><a class="btn linel" href="https://www.linkedin.com/in/nezar-khazri/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn linel" href="tel:+33745248675">+33 7 45 24 86 75</a><a class="btn linel" href="cv/{V.CV["fr"]}" download>CV ↓</a></div>
 </div></section>
 </main>
 '''
-    p = p.replace('</head>', '<link rel="stylesheet" href="vuarnet.css">\n</head>', 1)
-    p += footer().replace('</body>', '<script src="vuarnet.js" defer></script>\n</body>')
+    p += footer().replace('</body>', '<script src="xp.js" defer></script>\n</body>')
     open(f'{OUT}/index.html', 'w').write(p)
 
 def vu_page(c, i):
-    nxt = CASES[(i + 1) % len(CASES)]
-    p = head(f"{c['title']} · Nezar Khazri", c['short'], f"/cas/{c['slug']}", 1).replace('</head>', '<link rel="stylesheet" href="../vuarnet.css">\n</head>')
-    p += nav(1, f'../en/cas/{c["slug"]}.html') + bi('vucase', V.case, nxt, (nxt['title'], 'Understanding consumers in their cultural context, across 8 countries'))
+    n = NEXT[c['slug']]; nxt = dict(slug=n)
+    p = head(f"{c['title']} · Nezar Khazri", c['short'], f"/cas/{c['slug']}", 1)
+    p += nav(1, f'../en/cas/{c["slug"]}.html') + bi('vucase', V.case, nxt, tuple(f'{NAMES[n][0]} · {x}' for x in NAMES[n][1]))
     p += footer(1).replace('</body>', '<script src="../vuarnet.js" defer></script>\n</body>')
     open(f'{OUT}/cas/{c["slug"]}.html', 'w').write(p)
 
+def xp_page(c):
+    n = NEXT[c['slug']]; fn = dict(uni=X2.page_unitech, dyn=X2.page_dynvibe, mar=X2.page_marcom)[c['page']]
+    p = head(f"{c['title']} · Nezar Khazri", c['short'], f"/cas/{c['slug']}", 1) + nav(1, f'../en/cas/{c["slug"]}.html') + bi('x' + c['page'], fn, (n, *NAMES[n]))
+    p += footer(1).replace('</body>', '<script src="../xp.js" defer></script>\n</body>')
+    open(f'{OUT}/cas/{c["slug"]}.html', 'w').write(p)
+
 def case_page(c, i):
+    if c.get('page'): return xp_page(c)
     if c.get('custom'): return vu_page(c, i)
     r = '../'
     kp = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in c['kpis'])
@@ -323,11 +282,13 @@ def case_page(c, i):
     gal = ''.join((phone(f'{r}{A}/img/{g}.webp') if g.startswith('zara-mobile') else f'<img src="{r}{A}/img/{g}.webp" alt="" loading="lazy">') for g in c['gallery'])
     posts = ''.join((f'<div class="cvid">{video(r)}</div>' if p == 'VIDEO' else f'<img src="{r}{A}/posts/{p}.webp" alt="" loading="lazy">') for p in c.get('posts', []))
     links = ''.join(f'<a class="btn dark" href="{u}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in c.get('links', []))
-    nxt = CASES[(i + 1) % len(CASES)]
+    sub = SUB.get(c['slug']); n = sub[2] if sub else NEXT[c['slug']]; nxt = next(x for x in CASES if x['slug'] == n)
+    ntit = f'{NAMES[n][0]} · {NAMES[n][1][0]}' if n in NAMES else nxt['title']
+    back = f'<a class="back" href="{sub[0]}.html">← {sub[1]}</a>' if sub else f'<a class="back" href="{r}#work">← Tous les projets</a>'
     p = head(f"{c['title']} · Nezar Khazri", c['short'], f"/cas/{c['slug']}", 1)
     p += nav(1, f'../en/cas/{c["slug"]}.html')
     p += f'''<main id="main" class="case">
-<section class="chero"><a class="back" href="{r}#work">← Tous les projets</a>
+<section class="chero">{back}
   <div class="cmeta">{logo(c['brand'], r)}<span>{c['cat']}{' · ' + c['year'] if c['year'] else ''}</span></div>
   <h1>{e(c['title'])}</h1><p class="sub">{e(c['short'])}</p>
   <div class="ckpis">{kp}</div>{f'<div class="ctas left">{links}</div>' if links else ''}</section>
@@ -340,7 +301,7 @@ def case_page(c, i):
   {f'<p class="ctools">{chips(c["tools"], r)}</p>' if c['tools'] else ''}
   <p class="note">Exemple présenté sans données confidentielles client.</p>
 </section>
-<a class="next" href="{nxt['slug']}.html"><span>Projet suivant</span><b>{e(nxt['title'])}</b><i aria-hidden="true">→</i></a>
+<a class="next" href="{nxt['slug']}.html"><span>Projet suivant</span><b>{e(ntit)}</b><i aria-hidden="true">→</i></a>
 </main>
 '''
     p += footer(1)
@@ -353,7 +314,8 @@ for f in os.listdir(f'{OUT}/cas') if os.path.isdir(f'{OUT}/cas') else []:
 for i, c in enumerate(CASES):
     case_page(c, i)
 json.dump(BI, open(f'{V.HERE}/bi_en.json', 'w'), ensure_ascii=False)
-urls = ['/'] + [f'/cas/{c["slug"]}' for c in CASES]
+ORD = MAIN + list(SUB)
+urls = ['/'] + [f'/cas/{x}' for x in ORD]
 urls += ['/en' + u for u in urls]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{DOMAIN}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')

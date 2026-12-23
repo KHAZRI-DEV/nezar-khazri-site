@@ -4,6 +4,37 @@ OUT = '/home/user/nezar-site'
 DOMAIN = 'https://nezar-khazri.vercel.app'
 
 T = {
+'Nezar Khazri · Chef de Projet Marketing Digital & Data': 'Nezar Khazri · Digital Marketing & Data Project Manager',
+'Marketing, data et digital : conseil, e-commerce, Consumer Intelligence et communication de marque. Études de cas interactives, résultats mesurés, disponible en CDI.': 'Marketing, data and digital: consulting, e-commerce, consumer intelligence and brand communication. Interactive case studies, measured results, open to full-time roles.',
+'Expertises': 'Expertise',
+'Télécharger mon CV ↓': 'Download my CV ↓',
+'Marques et références': 'Brands and references',
+'Quatre expériences,': 'Four experiences,',
+'et un concept.': 'and one concept.',
+'Lab · marketing contextuel': 'Lab · contextual marketing',
+'Le bon message,': 'The right message,',
+'au bon moment.': 'at the right time.',
+'Chef de Projet Marketing Digital & Data, disponible en CDI.': 'Digital Marketing & Data Project Manager, open to full-time roles.',
+'© 2026 Nezar Khazri · Marketing, data & digital': '© 2026 Nezar Khazri · Marketing, data & digital',
+'Refonte du site et stratégie LinkedIn : rendre une expertise visible': 'Website redesign and LinkedIn strategy: making expertise visible',
+'Refonte du site et stratégie LinkedIn : rendre une expertise visible · Nezar Khazri': 'Website redesign and LinkedIn strategy: making expertise visible · Nezar Khazri',
+'≈ 4': '≈ 4',
+'nouveaux clients B2B / mois, avec les commerciaux': 'new B2B clients / month, with the sales team',
+'impressions au plus haut, sur une publication': 'peak impressions, on one post',
+'de leads qualifiés': 'qualified leads',
+"Après la refonte et la stratégie LinkedIn : +34 % de trafic, un pic à 127 000 impressions sur une publication LinkedIn, +27 % de leads qualifiés et une contribution à environ 4 nouveaux clients B2B par mois, aux côtés de l'équipe commerciale.": 'After the redesign and the LinkedIn strategy: +34% traffic, a peak of 127,000 impressions on one LinkedIn post, +27% qualified leads and a contribution to around 4 new B2B clients a month, alongside the sales team.',
+'Unitech : conseil en marketing, data et digital · Nezar Khazri': 'Unitech: marketing, data and digital consulting · Nezar Khazri',
+'Chef de Projet Data Marketing : méthode de conseil, six problématiques business et leurs démonstrations interactives.': 'Data Marketing Project Manager: consulting method, six business challenges and their interactive demonstrations.',
+'Marcom Edge : stratégie de marque et communication intégrée · Nezar Khazri': 'Marcom Edge: brand strategy and integrated communication · Nezar Khazri',
+"Du brief à l'activation : gestion de projet 360°, social media, influence, street marketing et intelligence culturelle.": 'From brief to activation: 360° project management, social media, influence, street marketing and cultural intelligence.',
+'Dynvibe : Consumer Intelligence et stratégie marketing · Nezar Khazri': 'Dynvibe: consumer intelligence and marketing strategy · Nezar Khazri',
+'Quatre études internationales de social listening sur huit marchés, et la croissance B2B de Dynvibe.': "Four international social listening studies across eight markets, and Dynvibe's B2B growth.",
+'Marcom Edge · Stratégie de marque et communication intégrée': 'Marcom Edge · Brand strategy and integrated communication',
+'Unitech · Conseil marketing, data et digital': 'Unitech · Marketing, data and digital consulting',
+'Zara Rewear · Innovation produit, projet conceptuel': 'Zara Rewear · Product innovation, concept project',
+'← Dynvibe': '← Dynvibe',
+'← Marcom Edge': '← Marcom Edge',
+'Assistant Chef de Projet Marketing & Communication': 'Assistant Marketing & Communication Project Manager',
 # head / nav
 "Nezar Khazri · Marketing digital, data & e-commerce": "Nezar Khazri · Digital marketing, data & e-commerce",
 "Nezar Khazri, marketing digital, data et e-commerce. +34 % de trafic, +27 % de leads, 127 K impressions LinkedIn, 100+ posts créés : projets, lab d'automatisation, certifications.":
@@ -264,10 +295,11 @@ def translate(doc, fr_path, en_path, depth):
             out.append(tr(part))
     d = re.sub(r'<!--SLOT:(\w+)-->', lambda m: BI[m.group(1)], ''.join(out))
     d = d.replace('<html lang="fr">', '<html lang="en">')
-    d = d.replace('"jobTitle": "Marketing digital, data & e-commerce"', '"jobTitle": "Digital marketing, data & e-commerce"')
+    d = d.replace('"jobTitle": "Chef de Projet Marketing Digital & Data"', '"jobTitle": "Digital Marketing & Data Project Manager"')
     # assets go one level up
-    d = re.sub(r'(src|href|poster)="((?:\.\./)*)(assets/|styles\.css|main\.js|vuarnet\.css|vuarnet\.js|cv/)', lambda m: f'{m.group(1)}="../{m.group(2)}{m.group(3)}', d)
-    d = d.replace('cv/nezar-khazri-cv.pdf', 'cv/nezar-khazri-cv-en.pdf')  # English CV
+    d = re.sub(r'(src|href|poster|data-portrait|data-src)="((?:\.\./)*)(assets/|styles\.css|main\.js|vuarnet\.css|vuarnet\.js|xp\.css|xp\.js|cv/)', lambda m: f'{m.group(1)}="../{m.group(2)}{m.group(3)}', d)
+    d = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'((?:\.\./)*)assets/', r'../\1assets/', m.group(1)) + '"', d)
+    d = d.replace('/assets/og.png', '/assets/og-en.png').replace('cv/Nezar-Khazri-CV-FR.pdf', 'cv/Nezar-Khazri-CV-EN.pdf')  # English CV
     # canonical / og url
     d = d.replace(f'<link rel="canonical" href="{DOMAIN}{fr_path}">', f'<link rel="canonical" href="{DOMAIN}/en{fr_path}">')
     d = d.replace(f'<meta property="og:url" content="{DOMAIN}{fr_path}">', f'<meta property="og:url" content="{DOMAIN}/en{fr_path}"><meta property="og:locale" content="en_GB">')

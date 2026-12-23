@@ -8,6 +8,10 @@ for f in glob.glob(f'{OUT}/**/*.html',recursive=True)+[f'{OUT}/sitemap.xml']:
     open(f,'w').write(s)
 open(f'{OUT}/vercel.json','w').write('''{
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/cv/nezar-khazri-cv.pdf", "destination": "/cv/Nezar-Khazri-CV-FR.pdf", "permanent": false },
+    { "source": "/cv/nezar-khazri-cv-en.pdf", "destination": "/cv/Nezar-Khazri-CV-EN.pdf", "permanent": false }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
   ]

@@ -1,5 +1,9 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/cv/nezar-khazri-cv.pdf", "destination": "/cv/Nezar-Khazri-CV-FR.pdf", "permanent": false },
+    { "source": "/cv/nezar-khazri-cv-en.pdf", "destination": "/cv/Nezar-Khazri-CV-EN.pdf", "permanent": false }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
   ]
