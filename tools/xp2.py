@@ -6,8 +6,8 @@ from xp import *
 import xp
 
 # =====================================================================  DYNVIBE
-# Noms des commanditaires : rester anonyme tant que la diffusion n'est pas confirmée.
-DISCLOSE = False
+# Noms des commanditaires : diffusion confirmée.
+DISCLOSE = True
 BEAUTY = ("L'Oréal", "L'Oréal") if DISCLOSE else ('Groupe de beauté international', 'International beauty group')
 TEA = ('Twinings', 'Twinings') if DISCLOSE else ('Marque de thé', 'Tea brand')
 STU = [

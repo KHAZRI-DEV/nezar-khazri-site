@@ -9,7 +9,7 @@ M_SLUG = 'marcom-edge-communication-360'
 
 # ---------- ce qui est confirmé ----------
 # Passer une mission à True quand la relation client est validée : le site affiche alors « Mission réalisée ».
-CONFIRMED = dict(primor=False, typology=False, salomon=False, bluebottle=False, maisonsdumonde=False, prodentex=True)
+CONFIRMED = dict(primor=True, typology=True, salomon=True, bluebottle=True, maisonsdumonde=True, prodentex=True)
 
 def img(r, n, alt='', small=False, cls='', lazy=True):
     s = f'{r}{A}/xp/{n}'
@@ -253,7 +253,7 @@ def u_hero():
   <h1>{t('Du brief au lancement :', 'From brief to launch:')} <em>{t('dans les coulisses du conseil marketing et digital.', 'inside marketing and digital consulting.')}</em></h1>
   <p class="sub">{t("Un cabinet qui réunit marketing et technologie. Des secteurs différents, une même question : quel problème business faut-il vraiment résoudre ?", 'A consultancy where marketing meets technology. Different sectors, one question: which business problem really needs solving?')}</p>
   <div class="x-mos">{ph}</div>
-  <p class="vnote x-hon">{t("Comment lire cette page : Prodentex est une mission réalisée. Les cinq autres cas appliquent ma démarche à des problématiques de marques connues ; ils sont illustratifs et ne sont pas présentés comme des références clients. Photos : illustrations éditoriales.", 'How to read this page: Prodentex is a completed assignment. The other five cases apply my approach to challenges faced by well-known brands; they are illustrative and are not presented as client references. Photos: editorial illustrations.')}</p></div></section>'''
+  <p class="vnote x-hon">{t("Six missions réalisées chez Unitech. Les simulateurs utilisent des données d'exemple, pas des résultats clients. Photos : illustrations éditoriales.", 'Six assignments completed at Unitech. The simulators use sample data, not client results. Photos: editorial illustrations.')}</p></div></section>'''
 def u_method():
     li = ''.join(f'<li><button type="button" aria-pressed="{"true" if not i else "false"}"><i>{i+1}</i><b>{t(*a)}</b></button></li>' for i, (a, b, c) in enumerate(METH))
     return f'''<section class="dark band x-meth" id="methode"><div class="wrap"><div class="head rv"><span class="kick">{t('Méthode', 'Method')}</span><h2>{t('Sept étapes,', 'Seven steps,')}<br><em>{t('du brief à la mesure.', 'from brief to measurement.')}</em></h2></div>
@@ -266,7 +266,7 @@ def mission(i, bg, demo, after=''):
   {demo}
   <div class="x-3 rv"><div><h3>{t('Ma contribution', 'My contribution') if ok else t('Démarche', 'Approach')}</h3><p>{t(*m['me'])}</p><details><summary>{t('Voir les actions', 'See the actions')}</summary>{ul(m['act'])}</details></div>
     <div><h3>{t('Livrables', 'Deliverables')}</h3>{ul(m['dl'])}</div>
-    <div><h3>{t('Périmètre', 'Scope') if ok else t("Ce que l'on mesure", 'What we measure')}</h3><p>{t(*m['kpi'])}</p><p class="x-tl">{tools(m['tl'])}</p></div></div>{after}
+    <div><h3>{t('Périmètre', 'Scope') if m['id'] == 'prodentex' else t("Ce que l'on mesure", 'What we measure')}</h3><p>{t(*m['kpi'])}</p><p class="x-tl">{tools(m['tl'])}</p></div></div>{after}
 </div></section>'''
 def rng(id, lab, mn, mx, st, v): return f'<label class="x-r"><span>{t(*lab)}</span><output data-o="{id}"></output><input type="range" data-r="{id}" min="{mn}" max="{mx}" step="{st}" value="{v}"></label>'
 def d_primor():

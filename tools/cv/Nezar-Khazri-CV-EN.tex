@@ -1,0 +1,55 @@
+% XeLaTeX, Lato
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,top=13mm,bottom=11mm]{geometry}
+\usepackage{fontspec,xcolor,graphicx,hyperref}
+\setmainfont{Lato}
+\definecolor{ink}{HTML}{15273B}
+\definecolor{accent}{HTML}{174675}
+\hypersetup{hidelinks,pdfauthor={Nezar Khazri},pdftitle={Nezar Khazri | Digital Marketing \& Data Project Manager}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\newcommand{\sectioncv}[1]{\par\vspace{9pt}{\color{accent}\bfseries\fontsize{10}{12}\selectfont #1}\par\vspace{3pt}{\color{ink!28}\hrule}\vspace{2pt}}
+\newcommand{\point}[1]{\par\vspace{2pt}{\hangindent=11pt\hangafter=1\makebox[11pt][l]{\color{accent}•}#1\par}}
+\begin{document}
+\color{ink}\raggedright\fontsize{10.4}{12.7}\selectfont
+\begin{minipage}[c]{.82\linewidth}
+{\fontsize{26}{28}\selectfont\bfseries Nezar KHAZRI}\par\vspace{4pt}
+{\fontsize{15}{18}\selectfont\color{accent}\bfseries Digital Marketing \& Data Project Manager}\par\vspace{6pt}
+Paris, France \quad +33 7 45 24 86 75 \quad \href{mailto:nezar.khazri8@gmail.com}{nezar.khazri8@gmail.com}\par
+\href{https://nezar-khazri.vercel.app/}{\textbf{Portfolio} \enspace nezar-khazri.vercel.app}\quad \href{https://www.linkedin.com/in/nezar-khazri/}{\textbf{LinkedIn}}
+\end{minipage}\hfill\begin{minipage}[c]{25mm}\includegraphics[width=\linewidth]{photo.png}\end{minipage}\par
+\newcommand{\job}[3]{\par\vspace{6pt}{\fontsize{12.5}{14}\selectfont\bfseries #1}\hfill{\color{accent}\small #3}\par\vspace{1.5pt}{\color{accent}\bfseries #2}\par\vspace{1pt}}
+\newcommand{\certs}[1]{\sectioncv{CERTIFICATIONS\hfill\href{https://nezar-khazri.vercel.app/\#certs}{\small #1}}
+\textbf{IBM} \enspace Data Analyst Professional Certificate \enspace • \enspace \textbf{Google} \enspace Marketing Analytics and Measurement\par
+\textbf{Digital Marketing Institute} \enspace Digital Channel Planning \& E-Commerce Strategy\par}
+\sectioncv{PROFESSIONAL EXPERIENCE}
+\job{Unitech}{Data Marketing Project Manager}{Oct 2025 – Sep 2026}
+\point{Advised \textbf{clients across multiple industries} on marketing strategy from brief to launch, translating sales goals into target audiences, messaging and channel plans.}
+\point{Coordinated media, creative and e-commerce teams on \textbf{integrated campaigns}, prioritizing higher-margin products across ads, landing pages and bundles.}
+\point{Used support queries to prioritize SEO and generative search content and write editorial briefs.}
+\point{Segmented audiences in GA4 by purchase behavior and analyzed cancellations by cohort to target CRM retention campaigns.}
+\point{Prioritized e-commerce features and wrote user stories to help shoppers compare products and check in-store availability.}
+\job{Vuarnet}{Marketing \& E-commerce Project Manager}{Oct 2024 – Sep 2025}
+\point{Cut one model’s return rate \textbf{from 22.7\% to 5.3\%} by analyzing return reasons and A/B testing product pages that clarified the lenses were untinted.}
+\point{Installed Meta and TikTok pixels on Shopify to track purchases following ad clicks.}
+\point{Tailored Klaviyo campaigns to weather and UV levels in \textbf{five European cities} and launched follow-ups at 12 and 24 months recommending accessories compatible with each customer’s frames.}
+\point{Automated alerts with n8n and AI to flag recurring product issues in customer reviews.}
+\job{Dynvibe}{Assistant Marketing \& Sales Project Manager}{Apr 2024 – Sep 2024}
+\point{Contributed to \textbf{4 social listening studies across 8 markets} for L’Oréal and Twinings to identify barriers to adoption and shape brand messaging.}
+\point{Compared Gen Z hair coloring habits in four countries to tailor messaging to local preferences.}
+\point{Redesigned a B2B site in Figma using client surveys and Google Analytics to clarify the offering. Traffic grew \textbf{34\%} after launch.}
+\point{Turned consumer research into LinkedIn posts, one reaching \textbf{127,000 impressions}. The content strategy and site redesign together contributed to a \textbf{27\% increase in qualified leads}.}
+\job{Marcom Edge}{Assistant Marketing Communications Project Manager}{Mar 2023 – Aug 2023}
+\point{Coordinated print and digital campaign assets from the initial brief through client approval.}
+\point{Wrote scripts in French and Moroccan Arabic based on local Instagram and TikTok trends.}
+\point{Selected micro-influencers and refined creative briefs using audience comments and shares.}
+\point{Coordinated in-store event logistics and filmed vertical videos for social media.}
+\sectioncv{EDUCATION}
+\textbf{INSEEC Paris} \enspace MSc in Data Marketing \hfill Sep 2026\par
+\textbf{ESCA Business School, Casablanca} \enspace Master’s in Digital Marketing \hfill Sep 2024\par
+\textbf{EM Normandie, Le Havre} \enspace Erasmus+ exchange program \hfill Mar 2024
+\certs{View all 10 credentials}
+\sectioncv{TOOLS AND LANGUAGES}
+\textbf{Tools} \enspace Google Analytics 4, Google Tag Manager, Hotjar, Shopify, Klaviyo, n8n, Figma\par
+\textbf{Languages} \enspace French, English, Arabic
+\end{document}

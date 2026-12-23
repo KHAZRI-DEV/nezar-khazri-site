@@ -1,0 +1,55 @@
+% XeLaTeX, Lato
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,top=13mm,bottom=11mm]{geometry}
+\usepackage{fontspec,xcolor,graphicx,hyperref}
+\setmainfont{Lato}
+\definecolor{ink}{HTML}{15273B}
+\definecolor{accent}{HTML}{174675}
+\hypersetup{hidelinks,pdfauthor={Nezar Khazri},pdftitle={Nezar Khazri | Chef de projet marketing digital et data}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\newcommand{\sectioncv}[1]{\par\vspace{9pt}{\color{accent}\bfseries\fontsize{10}{12}\selectfont #1}\par\vspace{3pt}{\color{ink!28}\hrule}\vspace{2pt}}
+\newcommand{\point}[1]{\par\vspace{2pt}{\hangindent=11pt\hangafter=1\makebox[11pt][l]{\color{accent}•}#1\par}}
+\begin{document}
+\color{ink}\raggedright\fontsize{10.4}{12.7}\selectfont
+\begin{minipage}[c]{.82\linewidth}
+{\fontsize{26}{28}\selectfont\bfseries Nezar KHAZRI}\par\vspace{4pt}
+{\fontsize{15}{18}\selectfont\color{accent}\bfseries Chef de projet marketing digital et data}\par\vspace{6pt}
+Paris, France \quad +33 7 45 24 86 75 \quad \href{mailto:nezar.khazri8@gmail.com}{nezar.khazri8@gmail.com}\par
+\href{https://nezar-khazri.vercel.app/}{\textbf{Portfolio} \enspace nezar-khazri.vercel.app}\quad \href{https://www.linkedin.com/in/nezar-khazri/}{\textbf{LinkedIn}}
+\end{minipage}\hfill\begin{minipage}[c]{25mm}\includegraphics[width=\linewidth]{photo.png}\end{minipage}\par
+\newcommand{\job}[3]{\par\vspace{6pt}{\fontsize{12.5}{14}\selectfont\bfseries #1}\hfill{\color{accent}\small #3}\par\vspace{1.5pt}{\color{accent}\bfseries #2}\par\vspace{1pt}}
+\newcommand{\certs}[1]{\sectioncv{CERTIFICATIONS\hfill\href{https://nezar-khazri.vercel.app/\#certs}{\small #1}}
+\textbf{IBM} \enspace Data Analyst Professional Certificate \enspace • \enspace \textbf{Google} \enspace Marketing Analytics and Measurement\par
+\textbf{Digital Marketing Institute} \enspace Digital Channel Planning \& E-Commerce Strategy\par}
+\sectioncv{EXPÉRIENCE PROFESSIONNELLE}
+\job{Unitech}{Chef de projet data marketing}{Oct. 2025 – Sept. 2026}
+\point{Conseiller des \textbf{clients de plusieurs secteurs} sur leur stratégie marketing, du brief au lancement, en traduisant leurs objectifs de vente en cibles, messages et plans d’action.}
+\point{Coordonner les équipes média, création et e-commerce sur des \textbf{campagnes 360°} en adaptant les offres et les pages de vente à la marge des produits.}
+\point{Exploiter les questions du service client pour prioriser les contenus SEO et GEO et rédiger les briefs éditoriaux.}
+\point{Segmenter les audiences dans GA4 selon les comportements d’achat et analyser les résiliations par cohorte pour cibler les actions de fidélisation CRM.}
+\point{Prioriser les évolutions des sites e-commerce et rédiger les user stories pour faciliter la comparaison des produits et la consultation des stocks en magasin.}
+\job{Vuarnet}{Chef de projet marketing et e-commerce}{Oct. 2024 – Sept. 2025}
+\point{Réduire le taux de retour d’un modèle \textbf{de 22,7\,\% à 5,3\,\%} en analysant les motifs de retour et en réalisant un test A/B pour mieux signaler que les verres étaient non teintés.}
+\point{Installer les pixels Meta et TikTok sur Shopify pour suivre les conversions après un clic publicitaire.}
+\point{Personnaliser les campagnes Klaviyo selon la météo et l’indice UV de \textbf{cinq villes européennes}, puis proposer aux clients des accessoires compatibles avec leur monture à 12 et 24 mois.}
+\point{Automatiser avec n8n et l’IA les alertes sur les problèmes récurrents signalés dans les avis clients.}
+\job{Dynvibe}{Assistant chef de projet marketing et commercial}{Avr. 2024 – Sept. 2024}
+\point{Contribuer à \textbf{4 études de social listening sur 8 marchés} pour L’Oréal et Twinings afin d’identifier les freins à l’adoption de nouveaux produits et les leviers de communication.}
+\point{Comparer les pratiques de coloration de la génération Z dans quatre pays pour cibler les messages.}
+\point{Repenser le site B2B sur Figma à partir d’enquêtes clients et de Google Analytics pour clarifier l’offre. Le trafic a progressé de \textbf{34\,\%} après la refonte.}
+\point{Adapter les études consommateurs en publications LinkedIn, dont une à \textbf{127\,000 impressions}. Avec la refonte, cette stratégie a contribué à une hausse de \textbf{27\,\% des prospects qualifiés}.}
+\job{Marcom Edge}{Assistant chef de projet marketing et communication}{Mars 2023 – Août 2023}
+\point{Coordonner les livrables print et digitaux des campagnes 360° du brief à la validation client.}
+\point{Écrire des scripts en français et en darija à partir des tendances Instagram et TikTok au Maroc.}
+\point{Sélectionner les micro-influenceurs et ajuster leurs briefs selon les partages et commentaires.}
+\point{Organiser la logistique des animations en magasin et filmer des formats verticaux pour les réseaux sociaux.}
+\sectioncv{FORMATION}
+\textbf{INSEEC Paris} \enspace MSc Data Marketing \hfill Sept. 2026\par
+\textbf{ESCA Business School, Casablanca} \enspace Master Digital Marketing \hfill Sept. 2024\par
+\textbf{EM Normandie, Le Havre} \enspace Échange Erasmus+ \hfill Mars 2024
+\certs{Voir les 10 certifications}
+\sectioncv{OUTILS ET LANGUES}
+\textbf{Outils} \enspace Google Analytics 4, Google Tag Manager, Hotjar, Shopify, Klaviyo, n8n, Figma\par
+\textbf{Langues} \enspace Français, anglais, arabe
+\end{document}

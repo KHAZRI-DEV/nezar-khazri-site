@@ -4,6 +4,7 @@ import vuarnet as V
 # CV : remplacer simplement les deux PDF dans /cv, sous ces noms
 V.CV = {'fr': 'Nezar-Khazri-CV-FR.pdf', 'en': 'Nezar-Khazri-CV-EN.pdf'}
 import xp as X, xp2 as X2
+import reco as RC
 OUT = '/home/user/nezar-site'
 DOMAIN = 'https://nezar-khazri.vercel.app'  # remplacer par le domaine final
 A = 'assets'
@@ -205,6 +206,10 @@ def index():
       <small class="disc">Projet conceptuel, non affilié à Zara. Données prototype.</small></div>
     <div class="fvis zara-vis">{laptop(f'{A}/img/zara-dashboard.webp', 'zl')}{phone(f'{A}/img/zara-mobile-home.webp', 'zp')}</div>
   </article>
+</div></section>
+
+<section class="band" id="recommendations"><div class="wrap">
+  {bi('reco', RC.recos)}
 </div></section>
 
 <section class="band" id="method"><div class="wrap">

@@ -304,3 +304,23 @@ em.x-go{font:600 14px var(--sans);letter-spacing:0;margin-top:auto;padding-top:2
 }
 @media (prefers-reduced-motion:reduce){.js .x-vu.rv .x-portrait{clip-path:none}.js .kpi .x-pb i{transform:none}}
 .xp .dark dt,.dark.x-obs dt,.dark .x-tr small,.dark .x-lm small{color:#a5a5ab}.x-en small{color:var(--mute)}
+
+/* accueil : recommandations */
+#work+#recommendations{padding-top:0}
+.x-rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr auto;gap:0 24px}
+.x-rc{display:grid;grid-row:span 3;grid-template-rows:subgrid;background:var(--soft);border-radius:24px;padding:28px 26px;text-align:left}
+.x-rc header{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 14px;align-items:start}
+.x-rp{width:52px;height:52px;border-radius:50%;overflow:hidden;display:block}.x-rp img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.08)}
+.x-rc h3{font-size:16px;line-height:1.25;letter-spacing:-.01em;font-weight:700}.x-rc h3 a:hover{color:var(--accent)}
+.x-rc header p{font-size:14px;line-height:1.35;color:#3a3a3f;margin-top:4px}.x-rc small,.x-rc time{font-size:13px;color:var(--mute)}.x-rc small{display:block;margin-top:4px}
+img.x-rl{max-width:70px}.x-rl{height:24px;object-fit:contain;object-position:right center;font-size:13px;line-height:24px;color:var(--mute)}
+.x-rq{margin-top:20px}.x-rc blockquote{margin:0;font-size:19px;line-height:1.45;letter-spacing:-.01em}
+.x-rq button{display:none;border:0;background:none;padding:0;margin-top:6px;min-height:44px;font:600 15px var(--sans);color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:#c9c9ce;text-underline-offset:5px}.x-rq button:hover{color:var(--accent)}
+.js .x-rq button{display:inline-block}.x-rq .ex,.js .x-rq:not(.open) .full{display:none}.js .x-rq:not(.open) .ex{display:block}.js .x-rq.open .full{animation:vin .4s cubic-bezier(.2,.8,.2,1)}
+.x-rc time{margin-top:20px}
+#recommendations .more{margin-top:28px;font-size:15px}
+#recommendations :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (max-width:1000px){.x-rec{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:16px}.x-rc{grid-row:auto;grid-template-rows:none}}
+@media (max-width:560px){.x-rc{padding:24px 20px}.x-rc header{grid-template-columns:52px minmax(0,1fr)}.x-rl{grid-column:2;margin-top:10px;justify-self:start;object-position:left center}.x-rc blockquote{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.js .x-rq.open .full{animation:none}}
+#recommendations .head{max-width:none}
