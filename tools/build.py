@@ -1,4 +1,6 @@
-import os, json, html
+import os, sys, json, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vuarnet as V
 OUT = '/home/user/nezar-site'
 DOMAIN = 'https://nezar-khazri.vercel.app'  # remplacer par le domaine final
 A = 'assets'
@@ -25,24 +27,9 @@ CASES = [
   res="Un concept complet et navigable, de l'expérience client aux KPIs de pilotage. Projet conceptuel, non affilié à Zara : les données du dashboard sont des données prototype.",
   gallery=['zara-mobile-home', 'zara-mobile-2'], tools=[],
   links=[('Voir l\'app mobile', 'https://zara-rewear-mobile.vercel.app/home'), ('Voir le dashboard', 'https://zara-rewear-dashboard.vercel.app/')]),
- dict(slug='vuarnet-reduction-retours-produit', brand='vuarnet_black', cat='E-commerce · CRO', year='2024–2025', img='vuarnet',
-  title="Réduire les retours produit par une meilleure information avant l'achat",
-  short="Une référence de lunettes à 22,7 % de retours. Diagnostic par la donnée, hypothèse, A/B test, mesure.",
-  kpis=[('22,7 → 5,3 %', 'taux de retour'), ('75 → 83 %', 'satisfaction client')],
-  ctx="Sur le marché des lunettes premium, la performance e-commerce dépend du parcours d'achat, de la compréhension des produits et de l'après-commande.",
-  obs="Une référence affichait 22,7 % de retours. Ses verres étaient « non teintés », une caractéristique qui pouvait être mal comprise avant la commande.",
-  steps=[('Signal', "Un taux de retour élevé sur une référence."), ('Investigation', "Caractéristiques produit, informations affichées, comportements (Google Analytics, Hotjar, Shopify)."), ('Hypothèse', "Un manque de clarté ou de visibilité de la mention « non teinté »."), ('Action', "Reformuler et rendre visible l'information sur la fiche produit, comparer des variantes en A/B test.")],
-  res="Résultats observés après optimisation : un taux de retour ramené de 22,7 % à 5,3 %, et une satisfaction client passée de 75 % à 83 %.",
-  gallery=[], tools=['ga', 'hotjar', 'shopify']),
- dict(slug='automatisation-parcours-client-n8n', brand='vuarnet_black', cat='Marketing automation', year='2024–2025', img=None,
-  title="Automatiser le parcours client : confirmations, relances, retargeting",
-  short="Shopify → n8n → API WhatsApp, avec une couche de mesure GA et pixels.",
-  kpis=[('3', 'scénarios automatisés')],
-  ctx="Certaines interactions clients dépendaient de tâches manuelles répétitives.",
-  obs="Il fallait les rendre cohérentes et fiables, sans mobiliser l'équipe sur chaque commande.",
-  steps=[('Shopify', "Source des données et des événements e-commerce."), ('n8n', "Orchestration des workflows."), ('API WhatsApp', "Canal client des scénarios automatisés."), ('Mesure', "Google Analytics, pixels Meta et TikTok.")],
-  res="Trois scénarios en place : confirmation de commandes, relances clients, retargeting sur événements.",
-  gallery=[], tools=['shopify', 'n8n', 'whatsapp', 'ga', 'meta', 'tiktok']),
+ dict(slug='vuarnet-reduction-retours-produit', brand='vuarnet_black', custom=True,
+  title="De l'acquisition à la fidélisation : repenser l'expérience e-commerce chez Vuarnet",
+  short="Chef de Projet Marketing et E-commerce chez Vuarnet : acquisition, merchandising, conversion, CRM et IA. −76,7 % de retours sur un modèle de lunettes."),
  dict(slug='consumer-insights-social-listening', brand='dynvibe', cat='Data · Consumer insights', year='2024', img=None,
   title="Comprendre les consommateurs dans leur contexte culturel, sur 8 pays",
   short="Social listening et données de recherche pour 39+ marques, de L'Oréal à Ubisoft.",
@@ -81,7 +68,7 @@ CASES = [
   gallery=['fitnesspark', 'fitnesspark-50'], tools=[]),
 ]
 TOOLS = {'ga': ('tools/ga', 'Google Analytics'), 'hotjar': ('tools/hotjar', 'Hotjar'), 'shopify': ('tools/shopify', 'Shopify'), 'n8n': ('tools/n8n', 'n8n'),
- 'whatsapp': ('tools/whatsapp', 'API WhatsApp'), 'meta': ('tools/meta', 'Meta'), 'tiktok': ('tools/tiktok', 'TikTok'), 'figma': ('logos/figma', 'Figma'),
+ 'klaviyo': ('logos/klaviyo', 'Klaviyo'), 'claude': ('logos/claude', 'Claude'), 'slack': ('logos/slack', 'Slack'), 'meta': ('tools/meta', 'Meta'), 'tiktok': ('tools/tiktok', 'TikTok'), 'figma': ('logos/figma', 'Figma'),
  'semrush': ('logos/semrush', 'Semrush'), 'gtmetrix': ('logos/gtmetrix', 'GTmetrix'), 'radarly': ('logos/radarly', 'Radarly'), 'trajaan': ('logos/trajaan', 'Trajaan'),
  'googletrends': ('logos/googletrends', 'Google Trends'), 'baidu': ('logos/baidu', 'Baidu'), 'looker': ('logos/looker', 'Looker Studio'), 'hubspot': ('logos/hubspot', 'HubSpot'), 'gtm': ('logos/gtm', 'Google Tag Manager'), 'screamingfrog': ('logos/screamingfrog', 'Screaming Frog')}
 CERTS = [  # featured first
@@ -158,6 +145,11 @@ def video(r=''):
 def link(c):
     return f'cas/{c["slug"]}.html'
 
+BI = {}
+def bi(key, fn, *a):
+    fr, en = V.both(fn, *a); BI[key] = en
+    return f'<!--BI:{key}-->{fr}<!--/BI-->'
+
 C = {c['slug'].split('-')[0]: c for c in CASES}
 
 def index():
@@ -227,18 +219,7 @@ def index():
     <div class="fvis zara-vis">{laptop(f'{A}/img/zara-dashboard.webp', 'zl')}{phone(f'{A}/img/zara-mobile-home.webp', 'zp')}</div>
   </article>
 
-  <article class="feat rv" id="vuarnet">
-    <div class="ftext">{logo('vuarnet_black')}<span class="cat">E-commerce · CRO · 2024–2025</span>
-      <h3>Une référence à 22,7 % de retours : trouver la cause, tester, mesurer.</h3>
-      <p>Les verres « non teintés » étaient mal compris avant l'achat. Diagnostic (Google Analytics, Hotjar, Shopify), hypothèse, nouvelle information produit testée en A/B.</p>
-      <a class="btn dark" href="{link(C['vuarnet'])}">Lire l'étude de cas →</a></div>
-    <div class="fvis vu-vis">
-      <div class="flip"><div class="face front"><span class="ab">Version A</span><div class="pimg"><img src="{A}/img/vuarnet.webp" alt=""></div><b>Lunettes · modèle</b><i class="ln"></i><i class="ln s"></i><small>verres non teintés</small></div>
-        <div class="face back"><span class="ab hot">Version B</span><div class="pimg"><img src="{A}/img/vuarnet.webp" alt=""></div><b>Lunettes · modèle</b><span class="badge">ⓘ Verres non teintés</span><i class="ln"></i><i class="ln s"></i></div></div>
-      <div class="vbars"><div class="vb"><span>Taux de retour</span><div class="bar"><i class="grey" style="--w:91%"></i><em>22,7 %</em></div><div class="bar"><i style="--w:21%"></i><em>5,3 %</em></div></div>
-        <div class="vb"><span>Satisfaction</span><div class="bar"><i class="grey" style="--w:75%"></i><em>75 %</em></div><div class="bar"><i style="--w:83%"></i><em>83 %</em></div></div><span class="vlegend">Gris : avant · orange : après optimisation</span></div>
-    </div>
-  </article>
+  {bi('vuhome', V.home)}
 
   <article class="feat flipx rv" id="insights">
     <div class="ftext">{logo('dynvibe')}<span class="cat">Data · Consumer insights · 2024</span>
@@ -266,17 +247,17 @@ def index():
 
 <section class="dark band lab" id="lab"><div class="wrap">
   <div class="head rv"><span class="kick">Lab · automatisation</span><h2>Des workflows qui<br><em>tournent seuls.</em></h2>
-    <p>Une commande arrive sur Shopify. n8n la récupère, applique les règles, et le client reçoit son message sur WhatsApp. La mesure suit chaque événement.</p></div>
+    <p>La météo change à Chamonix. n8n récupère la prévision, applique les règles, et Klaviyo envoie la bonne recommandation au bon segment. La mesure suit chaque événement.</p></div>
   <div class="flow" id="flow">
-    <div class="node" data-n="0"><img src="{A}/tools/shopify.webp" alt=""><b>Shopify</b><small>Nouvelle commande</small><code class="evt">order/create · #1042</code></div>
+    <div class="node" data-n="0"><img src="{A}/tools/weatherapi.webp" alt=""><b>WeatherAPI</b><small>Prévision du jour</small><code class="evt">forecast · Chamonix · UV 8</code></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node hot" data-n="1"><img src="{A}/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Webhook reçu</li><li>Client identifié</li><li>Message préparé</li></ul></div>
+    <div class="node hot" data-n="1"><img src="{A}/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Prévision reçue</li><li>Segment identifié</li><li>Contenu préparé</li></ul></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node" data-n="2"><img src="{A}/tools/whatsapp.webp" alt=""><b>WhatsApp</b><small>Message client</small><div class="bubble" data-msg="Merci pour votre commande #{{n}} ! Elle est confirmée et sera expédiée sous 48 h.">Merci pour votre commande #1042 ! Elle est confirmée et sera expédiée sous 48 h.</div></div>
+    <div class="node" data-n="2"><img src="{A}/logos/klaviyo.webp" alt="" class="wide"><b>Klaviyo</b><small>E-mail personnalisé</small><div class="bubble mailb" data-0="La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça." data-1="Grand soleil sur la baie : l'éblouissement en moins avec Blue Polarlynx." data-2="En altitude, la lumière change de catégorie. Découvrez la collection Glacier.">La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça.</div></div>
   </div>
   <div class="measure"><span class="ml">Mesure</span><span class="m" data-m="0"><img src="{A}/tools/ga.webp" alt="">GA4 · purchase</span><span class="m" data-m="1"><img src="{A}/tools/meta.webp" alt="">Meta · Purchase</span><span class="m" data-m="2"><img src="{A}/tools/tiktok.webp" alt="">TikTok · CompletePayment</span></div>
-  <div class="uses"><span>Confirmations de commande</span><span>Relances clients</span><span>Retargeting sur événements</span></div>
-  <p class="labnote">Exemple animé, inspiré des workflows mis en place chez Vuarnet. <a href="{link(C['automatisation'])}">Lire l'étude de cas →</a></p>
+  <div class="uses"><span>Marketing contextuel</span><span>Commandes correctrices</span><span>Fidélisation CRM</span><span>Clienteling VIP</span><span>Analyse des avis</span></div>
+  <p class="labnote">Exemple animé, inspiré des workflows mis en place chez Vuarnet. <a href="{link(C['vuarnet'])}#ecosysteme">Lire l'étude de cas →</a></p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -287,8 +268,8 @@ def index():
 <section class="band soft" id="stack"><div class="wrap">
   <div class="head rv"><span class="kick">Stack</span><h2>Les outils,<br><em>groupés par usage.</em></h2></div>
   {stackrow('Data &amp; analytics', 'Mesurer, croiser les sources, décider.', ['ga', 'looker', 'hotjar', 'radarly', 'trajaan', 'googletrends', 'baidu'])}
-  {stackrow('E-commerce &amp; CRM', 'Parcours d\'achat, fiches produit, relation client.', ['shopify', 'hubspot'])}
-  {stackrow('Automatisation &amp; tracking', 'Faire circuler la donnée, sans tâches manuelles.', ['n8n', 'whatsapp', 'meta', 'tiktok'])}
+  {stackrow('E-commerce &amp; CRM', 'Parcours d\'achat, fiches produit, relation client.', ['shopify', 'klaviyo', 'hubspot'])}
+  {stackrow('Automatisation &amp; tracking', 'Faire circuler la donnée, sans tâches manuelles.', ['n8n', 'claude', 'slack', 'meta', 'tiktok'])}
   {stackrow('SEO, web &amp; UX', 'Être trouvé, être compris.', ['semrush', 'screamingfrog', 'gtm', 'gtmetrix', 'figma'])}
 </div></section>
 
@@ -301,7 +282,7 @@ def index():
 <section class="band soft" id="path"><div class="wrap">
   <div class="head rv"><span class="kick">Parcours</span><h2>Expériences<br><em>et formation.</em></h2></div>
   <div class="tl">
-    <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="{A}/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Assistant Chef de Projet E-commerce &amp; Growth</h3><p>Analyse e-commerce, optimisation UX et A/B testing, insights marché, marketing automation.</p></div>
+    <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="{A}/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Chef de Projet Marketing et E-commerce</h3><p>Acquisition digitale, merchandising, optimisation de la conversion, CRM et fidélisation. −76,7 % de retours sur un modèle.</p></div>
     <div class="rv"><time>Avr. → sept. 2024</time><img src="{A}/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Chef de Projet Marketing &amp; Sales</h3><p>Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, +27 % de leads.</p></div>
     <div class="rv"><time>Mars → août 2023 · freelance 2026</time><img src="{A}/logos/marcomedge.webp" alt="Marcom Edge"><h3>Marketing digital, contenu, SEO &amp; média</h3><p>100+ posts créés, audit et plan SEO, puis en freelance : media planning DOOH et pitchs de plateformes.</p></div>
   </div>
@@ -318,10 +299,19 @@ def index():
 </div></section>
 </main>
 '''
-    p += footer()
+    p = p.replace('</head>', '<link rel="stylesheet" href="vuarnet.css">\n</head>', 1)
+    p += footer().replace('</body>', '<script src="vuarnet.js" defer></script>\n</body>')
     open(f'{OUT}/index.html', 'w').write(p)
 
+def vu_page(c, i):
+    nxt = CASES[(i + 1) % len(CASES)]
+    p = head(f"{c['title']} · Nezar Khazri", c['short'], f"/cas/{c['slug']}", 1).replace('</head>', '<link rel="stylesheet" href="../vuarnet.css">\n</head>')
+    p += nav(1, f'../en/cas/{c["slug"]}.html') + bi('vucase', V.case, nxt, (nxt['title'], 'Understanding consumers in their cultural context, across 8 countries'))
+    p += footer(1).replace('</body>', '<script src="../vuarnet.js" defer></script>\n</body>')
+    open(f'{OUT}/cas/{c["slug"]}.html', 'w').write(p)
+
 def case_page(c, i):
+    if c.get('custom'): return vu_page(c, i)
     r = '../'
     kp = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in c['kpis'])
     st = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['steps'])
@@ -362,6 +352,7 @@ for f in os.listdir(f'{OUT}/cas') if os.path.isdir(f'{OUT}/cas') else []:
     os.remove(f'{OUT}/cas/{f}')
 for i, c in enumerate(CASES):
     case_page(c, i)
+json.dump(BI, open(f'{V.HERE}/bi_en.json', 'w'), ensure_ascii=False)
 urls = ['/'] + [f'/cas/{c["slug"]}' for c in CASES]
 urls += ['/en' + u for u in urls]
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{DOMAIN}{u}</loc></url>\n' for u in urls) + '</urlset>\n')

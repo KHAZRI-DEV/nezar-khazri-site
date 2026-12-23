@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nezar Khazri", "jobTitle": "Digital marketing, data & e-commerce", "url": "https://nezar-khazri.vercel.app", "sameAs": ["https://www.linkedin.com/in/nezar-khazri/"], "alumniOf": ["ESCA École de Management", "INSEEC"], "knowsAbout": ["Marketing digital", "Data marketing", "E-commerce", "SEO", "Marketing automation", "Consumer insights"]}</script>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vuarnet.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,17 +70,15 @@
     <div class="fvis zara-vis"><div class="laptop zl"><div class="screen"><img src="../assets/img/zara-dashboard.webp" alt="" loading="lazy"></div><div class="base"></div></div><div class="phone zp"><div class="notch"></div><img src="../assets/img/zara-mobile-home.webp" alt="" loading="lazy"></div></div>
   </article>
 
-  <article class="feat rv" id="vuarnet">
-    <div class="ftext"><img src="../assets/logos/vuarnet_black.webp" alt="" class="blogo"><span class="cat">E-commerce · CRO · 2024–2025</span>
-      <h3>One product with a 22.7% return rate: find the cause, test, measure.</h3>
-      <p>“Untinted” lenses were misunderstood before purchase. Diagnosis (Google Analytics, Hotjar, Shopify), hypothesis, new product information A/B tested.</p>
+  <article class="feat vu-home rv" id="vuarnet">
+    <div class="ftext"><img src="../assets/logos/vuarnet_black.webp" alt="Vuarnet" class="blogo"><span class="cat">Marketing &amp; E-commerce Project Manager · 2024–2025</span>
+      <h3>From acquisition to retention: rethinking the e-commerce experience at Vuarnet.</h3>
+      <p>I ran marketing and e-commerce projects covering digital acquisition, merchandising, purchase journey optimisation and customer retention. Behaviour analysis, experimentation, personalisation and AI, serving customer experience and the commercial performance of the site.</p>
+      <ul class="vh-list"><li>Purchase journey and digital merchandising optimisation</li><li>Digital acquisition and advertising performance measurement</li><li>CRM campaign personalisation and retention</li><li>Customer data and artificial intelligence</li></ul>
       <a class="btn dark" href="cas/vuarnet-reduction-retours-produit.html">Read the case study →</a></div>
-    <div class="fvis vu-vis">
-      <div class="flip"><div class="face front"><span class="ab">Version A</span><div class="pimg"><img src="../assets/img/vuarnet.webp" alt=""></div><b>Sunglasses · model</b><i class="ln"></i><i class="ln s"></i><small>untinted lenses</small></div>
-        <div class="face back"><span class="ab hot">Version B</span><div class="pimg"><img src="../assets/img/vuarnet.webp" alt=""></div><b>Sunglasses · model</b><span class="badge">ⓘ Untinted lenses</span><i class="ln"></i><i class="ln s"></i></div></div>
-      <div class="vbars"><div class="vb"><span>Return rate</span><div class="bar"><i class="grey" style="--w:91%"></i><em>22.7%</em></div><div class="bar"><i style="--w:21%"></i><em>5.3%</em></div></div>
-        <div class="vb"><span>Satisfaction</span><div class="bar"><i class="grey" style="--w:75%"></i><em>75%</em></div><div class="bar"><i style="--w:83%"></i><em>83%</em></div></div><span class="vlegend">Grey: before · orange: after optimisation</span></div>
-    </div>
+    <div class="fvis vh-vis"><div class="v3d" data-3d="home"><img class="v3d-fb" src="../assets/img/eyewear-grey.webp" alt="" loading="lazy"><canvas role="img" aria-label="3D eyewear, illustrative model. Drag to rotate."></canvas></div>
+      <div class="vh-res" data-morph><b class="vh-big">−76.7%</b><span>returns on one eyewear model, after product page optimisation and an A/B test</span>
+        <div class="vh-bar"><i class="was"></i><i class="now"></i></div><div class="vh-rate"><span>Return rate</span><strong data-from="22.7" data-to="5.3">5.3%</strong><small>vs 22.7% before</small></div></div></div>
   </article>
 
   <article class="feat flipx rv" id="insights">
@@ -108,17 +107,17 @@
 
 <section class="dark band lab" id="lab"><div class="wrap">
   <div class="head rv"><span class="kick">Lab · automation</span><h2>Workflows that<br><em>run on their own.</em></h2>
-    <p>An order comes in on Shopify. n8n picks it up, applies the rules, and the customer gets a WhatsApp message. Tracking follows every event.</p></div>
+    <p>The weather changes in Chamonix. n8n picks up the forecast, applies the rules, and Klaviyo sends the right recommendation to the right segment. Tracking follows every event.</p></div>
   <div class="flow" id="flow">
-    <div class="node" data-n="0"><img src="../assets/tools/shopify.webp" alt=""><b>Shopify</b><small>New order</small><code class="evt">order/create · #1042</code></div>
+    <div class="node" data-n="0"><img src="../assets/tools/weatherapi.webp" alt=""><b>WeatherAPI</b><small>Today's forecast</small><code class="evt">forecast · Chamonix · UV 8</code></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node hot" data-n="1"><img src="../assets/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Webhook received</li><li>Customer identified</li><li>Message prepared</li></ul></div>
+    <div class="node hot" data-n="1"><img src="../assets/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Forecast received</li><li>Segment identified</li><li>Content prepared</li></ul></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node" data-n="2"><img src="../assets/tools/whatsapp.webp" alt=""><b>WhatsApp</b><small>Customer message</small><div class="bubble" data-msg="Thanks for your order #{n}! It&#x27;s confirmed and will ship within 48 h.">Thanks for your order #1042! It's confirmed and will ship within 48 h.</div></div>
+    <div class="node" data-n="2"><img src="../assets/logos/klaviyo.webp" alt="" class="wide"><b>Klaviyo</b><small>Personalised email</small><div class="bubble mailb" data-0="Snow throws light back. Our Skilynx lenses are made for it." data-1="Bright sun on the bay, minus the glare, with Blue Polarlynx." data-2="At altitude, light is another matter. Discover the Glacier collection.">Snow throws light back. Our Skilynx lenses are made for it.</div></div>
   </div>
   <div class="measure"><span class="ml">Tracking</span><span class="m" data-m="0"><img src="../assets/tools/ga.webp" alt="">GA4 · purchase</span><span class="m" data-m="1"><img src="../assets/tools/meta.webp" alt="">Meta · Purchase</span><span class="m" data-m="2"><img src="../assets/tools/tiktok.webp" alt="">TikTok · CompletePayment</span></div>
-  <div class="uses"><span>Order confirmations</span><span>Customer follow-ups</span><span>Event-based retargeting</span></div>
-  <p class="labnote">Animated example, inspired by the workflows set up at Vuarnet. <a href="cas/automatisation-parcours-client-n8n.html">Read the case study →</a></p>
+  <div class="uses"><span>Contextual marketing</span><span>Prescription orders</span><span>CRM retention</span><span>VIP clienteling</span><span>Review analysis</span></div>
+  <p class="labnote">Animated example, inspired by the workflows set up at Vuarnet. <a href="cas/vuarnet-reduction-retours-produit.html#ecosysteme">Read the case study →</a></p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -129,8 +128,8 @@
 <section class="band soft" id="stack"><div class="wrap">
   <div class="head rv"><span class="kick">Stack</span><h2>The tools,<br><em>grouped by use.</em></h2></div>
   <div class="srow rv"><div><h3>Data &amp; analytics</h3><p>Measure, cross sources, decide.</p></div><div class="logos"><span class="lg"><img src="../assets/tools/ga.webp" alt=""><i>Google Analytics</i></span><span class="lg wm"><img src="../assets/logos/looker.webp" alt="Looker Studio"></span><span class="lg"><img src="../assets/tools/hotjar.webp" alt=""><i>Hotjar</i></span><span class="lg wm"><img src="../assets/logos/radarly.webp" alt="Radarly"></span><span class="lg wm"><img src="../assets/logos/trajaan.webp" alt="Trajaan"></span><span class="lg wm"><img src="../assets/logos/googletrends.webp" alt="Google Trends"></span><span class="lg wm"><img src="../assets/logos/baidu.webp" alt="Baidu"></span></div></div>
-  <div class="srow rv"><div><h3>E-commerce &amp; CRM</h3><p>Purchase journey, product pages, customer relationship.</p></div><div class="logos"><span class="lg"><img src="../assets/tools/shopify.webp" alt=""><i>Shopify</i></span><span class="lg wm"><img src="../assets/logos/hubspot.webp" alt="HubSpot"></span></div></div>
-  <div class="srow rv"><div><h3>Automation &amp; tracking</h3><p>Move data around, without manual tasks.</p></div><div class="logos"><span class="lg"><img src="../assets/tools/n8n.webp" alt=""><i>n8n</i></span><span class="lg"><img src="../assets/tools/whatsapp.webp" alt=""><i>WhatsApp API</i></span><span class="lg"><img src="../assets/tools/meta.webp" alt=""><i>Meta</i></span><span class="lg"><img src="../assets/tools/tiktok.webp" alt=""><i>TikTok</i></span></div></div>
+  <div class="srow rv"><div><h3>E-commerce &amp; CRM</h3><p>Purchase journey, product pages, customer relationship.</p></div><div class="logos"><span class="lg"><img src="../assets/tools/shopify.webp" alt=""><i>Shopify</i></span><span class="lg wm"><img src="../assets/logos/klaviyo.webp" alt="Klaviyo"></span><span class="lg wm"><img src="../assets/logos/hubspot.webp" alt="HubSpot"></span></div></div>
+  <div class="srow rv"><div><h3>Automation &amp; tracking</h3><p>Move data around, without manual tasks.</p></div><div class="logos"><span class="lg"><img src="../assets/tools/n8n.webp" alt=""><i>n8n</i></span><span class="lg wm"><img src="../assets/logos/claude.webp" alt="Claude"></span><span class="lg wm"><img src="../assets/logos/slack.webp" alt="Slack"></span><span class="lg"><img src="../assets/tools/meta.webp" alt=""><i>Meta</i></span><span class="lg"><img src="../assets/tools/tiktok.webp" alt=""><i>TikTok</i></span></div></div>
   <div class="srow rv"><div><h3>SEO, web &amp; UX</h3><p>Be found, be understood.</p></div><div class="logos"><span class="lg wm"><img src="../assets/logos/semrush.webp" alt="Semrush"></span><span class="lg wm"><img src="../assets/logos/screamingfrog.webp" alt="Screaming Frog"></span><span class="lg wm"><img src="../assets/logos/gtm.webp" alt="Google Tag Manager"></span><span class="lg wm"><img src="../assets/logos/gtmetrix.webp" alt="GTmetrix"></span><span class="lg wm"><img src="../assets/logos/figma.webp" alt="Figma"></span></div></div>
 </div></section>
 
@@ -143,7 +142,7 @@
 <section class="band soft" id="path"><div class="wrap">
   <div class="head rv"><span class="kick">Experience</span><h2>Experience<br><em>and education.</em></h2></div>
   <div class="tl">
-    <div class="rv"><time>Oct. 2024 → Sept. 2025</time><img src="../assets/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Assistant Project Manager, E-commerce &amp; Growth</h3><p>E-commerce analysis, UX optimisation and A/B testing, market insights, marketing automation.</p></div>
+    <div class="rv"><time>Oct. 2024 → Sept. 2025</time><img src="../assets/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Marketing &amp; E-commerce Project Manager</h3><p>Digital acquisition, merchandising, conversion optimisation, CRM and retention. −76.7% returns on one model.</p></div>
     <div class="rv"><time>Apr. → Sept. 2024</time><img src="../assets/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Project Manager, Marketing &amp; Sales</h3><p>Social intelligence for 39+ brands in 8 countries. Website redesign and LinkedIn strategy: +34% traffic, +27% leads.</p></div>
     <div class="rv"><time>Mar. → Aug. 2023 · freelance 2026</time><img src="../assets/logos/marcomedge.webp" alt="Marcom Edge"><h3>Digital marketing, content, SEO &amp; media</h3><p>100+ posts created, SEO audit and plan, then freelance: DOOH media planning and platform pitches.</p></div>
   </div>
@@ -161,4 +160,5 @@
 </main>
 <footer class="footer"><img src="../assets/logos/nezart_white.webp" alt="Nezart" width="104" height="35"><span>© 2026 Nezar Khazri · Digital marketing, data &amp; e-commerce</span><a href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com</a></footer>
 <script src="../main.js" defer></script>
+<script src="../vuarnet.js" defer></script>
 </body></html>

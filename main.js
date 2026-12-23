@@ -59,7 +59,8 @@
     const nodes = flow.querySelectorAll('.node'), pipes = flow.querySelectorAll('.pipe'),
       lis = flow.querySelectorAll('.wf li'), ms = document.querySelectorAll('.m'),
       evt = flow.querySelector('.evt'), bubble = flow.querySelector('.bubble');
-    let order = 1042, started = false;
+    const spots = ['Chamonix · UV 8', 'Nice · UV 7', 'Zermatt · UV 9'];
+    let turn = 0, started = false;
     const wait = t => new Promise(r => setTimeout(r, t));
     const reset = () => {
       nodes.forEach(n => n.classList.remove('act', 'sent')); pipes.forEach(p => p.classList.remove('run'));
@@ -67,8 +68,8 @@
     };
     const cycle = async () => {
       reset();
-      evt.textContent = `order/create · #${order}`;
-      bubble.textContent = bubble.dataset.msg.replace('{n}', order);
+      evt.textContent = `forecast · ${spots[turn]}`;
+      bubble.textContent = bubble.getAttribute('data-' + turn);
       nodes[0].classList.add('act'); await wait(900);
       pipes[0].classList.add('run'); await wait(900); nodes[0].classList.remove('act');
       nodes[1].classList.add('act');
@@ -76,7 +77,7 @@
       await wait(400); pipes[1].classList.add('run'); await wait(900); nodes[1].classList.remove('act');
       nodes[2].classList.add('act', 'sent');
       for (const m of ms) { await wait(350); m.classList.add('on'); }
-      await wait(2600); order++;
+      await wait(2600); turn = (turn + 1) % spots.length;
     };
     if (reduce) { nodes[2].classList.add('sent'); lis.forEach(l => l.classList.add('done')); ms.forEach(m => m.classList.add('on')); }
     else new IntersectionObserver(async ([e]) => {

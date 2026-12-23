@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nezar Khazri", "jobTitle": "Marketing digital, data & e-commerce", "url": "https://nezar-khazri.vercel.app", "sameAs": ["https://www.linkedin.com/in/nezar-khazri/"], "alumniOf": ["ESCA École de Management", "INSEEC"], "knowsAbout": ["Marketing digital", "Data marketing", "E-commerce", "SEO", "Marketing automation", "Consumer insights"]}</script>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="vuarnet.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -69,18 +70,16 @@
     <div class="fvis zara-vis"><div class="laptop zl"><div class="screen"><img src="assets/img/zara-dashboard.webp" alt="" loading="lazy"></div><div class="base"></div></div><div class="phone zp"><div class="notch"></div><img src="assets/img/zara-mobile-home.webp" alt="" loading="lazy"></div></div>
   </article>
 
-  <article class="feat rv" id="vuarnet">
-    <div class="ftext"><img src="assets/logos/vuarnet_black.webp" alt="" class="blogo"><span class="cat">E-commerce · CRO · 2024–2025</span>
-      <h3>Une référence à 22,7 % de retours : trouver la cause, tester, mesurer.</h3>
-      <p>Les verres « non teintés » étaient mal compris avant l'achat. Diagnostic (Google Analytics, Hotjar, Shopify), hypothèse, nouvelle information produit testée en A/B.</p>
+  <!--BI:vuhome--><article class="feat vu-home rv" id="vuarnet">
+    <div class="ftext"><img src="assets/logos/vuarnet_black.webp" alt="Vuarnet" class="blogo"><span class="cat">Chef de Projet Marketing et E-commerce · 2024–2025</span>
+      <h3>De l'acquisition à la fidélisation : repenser l'expérience e-commerce chez Vuarnet.</h3>
+      <p>J'ai piloté des projets marketing et e-commerce couvrant l'acquisition digitale, le merchandising, l'optimisation du parcours d'achat et la fidélisation client. Analyse des comportements, expérimentation, personnalisation et IA, au service de l'expérience client et de la performance commerciale du site.</p>
+      <ul class="vh-list"><li>Optimisation du parcours d'achat et du merchandising digital</li><li>Acquisition digitale et mesure des performances publicitaires</li><li>Personnalisation des campagnes CRM et fidélisation</li><li>Exploitation des données clients et intelligence artificielle</li></ul>
       <a class="btn dark" href="cas/vuarnet-reduction-retours-produit.html">Lire l'étude de cas →</a></div>
-    <div class="fvis vu-vis">
-      <div class="flip"><div class="face front"><span class="ab">Version A</span><div class="pimg"><img src="assets/img/vuarnet.webp" alt=""></div><b>Lunettes · modèle</b><i class="ln"></i><i class="ln s"></i><small>verres non teintés</small></div>
-        <div class="face back"><span class="ab hot">Version B</span><div class="pimg"><img src="assets/img/vuarnet.webp" alt=""></div><b>Lunettes · modèle</b><span class="badge">ⓘ Verres non teintés</span><i class="ln"></i><i class="ln s"></i></div></div>
-      <div class="vbars"><div class="vb"><span>Taux de retour</span><div class="bar"><i class="grey" style="--w:91%"></i><em>22,7 %</em></div><div class="bar"><i style="--w:21%"></i><em>5,3 %</em></div></div>
-        <div class="vb"><span>Satisfaction</span><div class="bar"><i class="grey" style="--w:75%"></i><em>75 %</em></div><div class="bar"><i style="--w:83%"></i><em>83 %</em></div></div><span class="vlegend">Gris : avant · orange : après optimisation</span></div>
-    </div>
-  </article>
+    <div class="fvis vh-vis"><div class="v3d" data-3d="home"><img class="v3d-fb" src="assets/img/eyewear-grey.webp" alt="" loading="lazy"><canvas role="img" aria-label="Lunettes en 3D, modèle illustratif. Faites glisser pour tourner."></canvas></div>
+      <div class="vh-res" data-morph><b class="vh-big">−76,7 %</b><span>de retours sur un modèle de lunettes, après optimisation de la fiche produit et A/B test</span>
+        <div class="vh-bar"><i class="was"></i><i class="now"></i></div><div class="vh-rate"><span>Taux de retour</span><strong data-from="22.7" data-to="5.3">5,3 %</strong><small>contre 22,7 % avant</small></div></div></div>
+  </article><!--/BI-->
 
   <article class="feat flipx rv" id="insights">
     <div class="ftext"><img src="assets/logos/dynvibe.webp" alt="" class="blogo"><span class="cat">Data · Consumer insights · 2024</span>
@@ -108,17 +107,17 @@
 
 <section class="dark band lab" id="lab"><div class="wrap">
   <div class="head rv"><span class="kick">Lab · automatisation</span><h2>Des workflows qui<br><em>tournent seuls.</em></h2>
-    <p>Une commande arrive sur Shopify. n8n la récupère, applique les règles, et le client reçoit son message sur WhatsApp. La mesure suit chaque événement.</p></div>
+    <p>La météo change à Chamonix. n8n récupère la prévision, applique les règles, et Klaviyo envoie la bonne recommandation au bon segment. La mesure suit chaque événement.</p></div>
   <div class="flow" id="flow">
-    <div class="node" data-n="0"><img src="assets/tools/shopify.webp" alt=""><b>Shopify</b><small>Nouvelle commande</small><code class="evt">order/create · #1042</code></div>
+    <div class="node" data-n="0"><img src="assets/tools/weatherapi.webp" alt=""><b>WeatherAPI</b><small>Prévision du jour</small><code class="evt">forecast · Chamonix · UV 8</code></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node hot" data-n="1"><img src="assets/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Webhook reçu</li><li>Client identifié</li><li>Message préparé</li></ul></div>
+    <div class="node hot" data-n="1"><img src="assets/tools/n8n.webp" alt=""><b>n8n</b><small>Workflow</small><ul class="wf"><li>Prévision reçue</li><li>Segment identifié</li><li>Contenu préparé</li></ul></div>
     <div class="pipe"><i class="dot"></i></div>
-    <div class="node" data-n="2"><img src="assets/tools/whatsapp.webp" alt=""><b>WhatsApp</b><small>Message client</small><div class="bubble" data-msg="Merci pour votre commande #{n} ! Elle est confirmée et sera expédiée sous 48 h.">Merci pour votre commande #1042 ! Elle est confirmée et sera expédiée sous 48 h.</div></div>
+    <div class="node" data-n="2"><img src="assets/logos/klaviyo.webp" alt="" class="wide"><b>Klaviyo</b><small>E-mail personnalisé</small><div class="bubble mailb" data-0="La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça." data-1="Grand soleil sur la baie : l'éblouissement en moins avec Blue Polarlynx." data-2="En altitude, la lumière change de catégorie. Découvrez la collection Glacier.">La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça.</div></div>
   </div>
   <div class="measure"><span class="ml">Mesure</span><span class="m" data-m="0"><img src="assets/tools/ga.webp" alt="">GA4 · purchase</span><span class="m" data-m="1"><img src="assets/tools/meta.webp" alt="">Meta · Purchase</span><span class="m" data-m="2"><img src="assets/tools/tiktok.webp" alt="">TikTok · CompletePayment</span></div>
-  <div class="uses"><span>Confirmations de commande</span><span>Relances clients</span><span>Retargeting sur événements</span></div>
-  <p class="labnote">Exemple animé, inspiré des workflows mis en place chez Vuarnet. <a href="cas/automatisation-parcours-client-n8n.html">Lire l'étude de cas →</a></p>
+  <div class="uses"><span>Marketing contextuel</span><span>Commandes correctrices</span><span>Fidélisation CRM</span><span>Clienteling VIP</span><span>Analyse des avis</span></div>
+  <p class="labnote">Exemple animé, inspiré des workflows mis en place chez Vuarnet. <a href="cas/vuarnet-reduction-retours-produit.html#ecosysteme">Lire l'étude de cas →</a></p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -129,8 +128,8 @@
 <section class="band soft" id="stack"><div class="wrap">
   <div class="head rv"><span class="kick">Stack</span><h2>Les outils,<br><em>groupés par usage.</em></h2></div>
   <div class="srow rv"><div><h3>Data &amp; analytics</h3><p>Mesurer, croiser les sources, décider.</p></div><div class="logos"><span class="lg"><img src="assets/tools/ga.webp" alt=""><i>Google Analytics</i></span><span class="lg wm"><img src="assets/logos/looker.webp" alt="Looker Studio"></span><span class="lg"><img src="assets/tools/hotjar.webp" alt=""><i>Hotjar</i></span><span class="lg wm"><img src="assets/logos/radarly.webp" alt="Radarly"></span><span class="lg wm"><img src="assets/logos/trajaan.webp" alt="Trajaan"></span><span class="lg wm"><img src="assets/logos/googletrends.webp" alt="Google Trends"></span><span class="lg wm"><img src="assets/logos/baidu.webp" alt="Baidu"></span></div></div>
-  <div class="srow rv"><div><h3>E-commerce &amp; CRM</h3><p>Parcours d'achat, fiches produit, relation client.</p></div><div class="logos"><span class="lg"><img src="assets/tools/shopify.webp" alt=""><i>Shopify</i></span><span class="lg wm"><img src="assets/logos/hubspot.webp" alt="HubSpot"></span></div></div>
-  <div class="srow rv"><div><h3>Automatisation &amp; tracking</h3><p>Faire circuler la donnée, sans tâches manuelles.</p></div><div class="logos"><span class="lg"><img src="assets/tools/n8n.webp" alt=""><i>n8n</i></span><span class="lg"><img src="assets/tools/whatsapp.webp" alt=""><i>API WhatsApp</i></span><span class="lg"><img src="assets/tools/meta.webp" alt=""><i>Meta</i></span><span class="lg"><img src="assets/tools/tiktok.webp" alt=""><i>TikTok</i></span></div></div>
+  <div class="srow rv"><div><h3>E-commerce &amp; CRM</h3><p>Parcours d'achat, fiches produit, relation client.</p></div><div class="logos"><span class="lg"><img src="assets/tools/shopify.webp" alt=""><i>Shopify</i></span><span class="lg wm"><img src="assets/logos/klaviyo.webp" alt="Klaviyo"></span><span class="lg wm"><img src="assets/logos/hubspot.webp" alt="HubSpot"></span></div></div>
+  <div class="srow rv"><div><h3>Automatisation &amp; tracking</h3><p>Faire circuler la donnée, sans tâches manuelles.</p></div><div class="logos"><span class="lg"><img src="assets/tools/n8n.webp" alt=""><i>n8n</i></span><span class="lg wm"><img src="assets/logos/claude.webp" alt="Claude"></span><span class="lg wm"><img src="assets/logos/slack.webp" alt="Slack"></span><span class="lg"><img src="assets/tools/meta.webp" alt=""><i>Meta</i></span><span class="lg"><img src="assets/tools/tiktok.webp" alt=""><i>TikTok</i></span></div></div>
   <div class="srow rv"><div><h3>SEO, web &amp; UX</h3><p>Être trouvé, être compris.</p></div><div class="logos"><span class="lg wm"><img src="assets/logos/semrush.webp" alt="Semrush"></span><span class="lg wm"><img src="assets/logos/screamingfrog.webp" alt="Screaming Frog"></span><span class="lg wm"><img src="assets/logos/gtm.webp" alt="Google Tag Manager"></span><span class="lg wm"><img src="assets/logos/gtmetrix.webp" alt="GTmetrix"></span><span class="lg wm"><img src="assets/logos/figma.webp" alt="Figma"></span></div></div>
 </div></section>
 
@@ -143,7 +142,7 @@
 <section class="band soft" id="path"><div class="wrap">
   <div class="head rv"><span class="kick">Parcours</span><h2>Expériences<br><em>et formation.</em></h2></div>
   <div class="tl">
-    <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="assets/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Assistant Chef de Projet E-commerce &amp; Growth</h3><p>Analyse e-commerce, optimisation UX et A/B testing, insights marché, marketing automation.</p></div>
+    <div class="rv"><time>Oct. 2024 → sept. 2025</time><img src="assets/logos/vuarnet_black.webp" alt="Vuarnet"><h3>Chef de Projet Marketing et E-commerce</h3><p>Acquisition digitale, merchandising, optimisation de la conversion, CRM et fidélisation. −76,7 % de retours sur un modèle.</p></div>
     <div class="rv"><time>Avr. → sept. 2024</time><img src="assets/logos/dynvibe.webp" alt="Dynvibe"><h3>Assistant Chef de Projet Marketing &amp; Sales</h3><p>Social intelligence pour 39+ marques dans 8 pays. Refonte du site et stratégie LinkedIn : +34 % de trafic, +27 % de leads.</p></div>
     <div class="rv"><time>Mars → août 2023 · freelance 2026</time><img src="assets/logos/marcomedge.webp" alt="Marcom Edge"><h3>Marketing digital, contenu, SEO &amp; média</h3><p>100+ posts créés, audit et plan SEO, puis en freelance : media planning DOOH et pitchs de plateformes.</p></div>
   </div>
@@ -161,4 +160,5 @@
 </main>
 <footer class="footer"><img src="assets/logos/nezart_white.webp" alt="Nezart" width="104" height="35"><span>© 2026 Nezar Khazri · Marketing digital, data &amp; e-commerce</span><a href="mailto:nezar.khazri8@gmail.com">nezar.khazri8@gmail.com</a></footer>
 <script src="main.js" defer></script>
+<script src="vuarnet.js" defer></script>
 </body></html>

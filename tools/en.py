@@ -1,5 +1,5 @@
 """Generate the English site in /en from the French pages (text-node translation)."""
-import re, os, glob, html, sys
+import re, os, glob, html, sys, json
 OUT = '/home/user/nezar-site'
 DOMAIN = 'https://nezar-khazri.vercel.app'
 
@@ -71,8 +71,6 @@ T = {
 "50 écrans, une audience active, une activation mesurée.": "50 screens, an active audience, a measured activation.",
 # lab
 "Lab · automatisation": "Lab · automation", "Des workflows qui": "Workflows that", "tournent seuls.": "run on their own.",
-"Une commande arrive sur Shopify. n8n la récupère, applique les règles, et le client reçoit son message sur WhatsApp. La mesure suit chaque événement.":
- "An order comes in on Shopify. n8n picks it up, applies the rules, and the customer gets a WhatsApp message. Tracking follows every event.",
 "Nouvelle commande": "New order", "Webhook reçu": "Webhook received", "Client identifié": "Customer identified", "Message préparé": "Message prepared",
 "Message client": "Customer message",
 "Merci pour votre commande #{n} ! Elle est confirmée et sera expédiée sous 48 h.": "Thanks for your order #{n}! It's confirmed and will ship within 48 h.",
@@ -93,7 +91,7 @@ T = {
 "Parcours d'achat, fiches produit, relation client.": "Purchase journey, product pages, customer relationship.",
 "Automatisation & tracking": "Automation & tracking",
 "Faire circuler la donnée, sans tâches manuelles.": "Move data around, without manual tasks.",
-"Être trouvé, être compris.": "Be found, be understood.", "API WhatsApp": "WhatsApp API",
+"Être trouvé, être compris.": "Be found, be understood.",
 # certs
 "IA, data, e-commerce": "AI, data, e-commerce", "et marketing digital.": "and digital marketing.",
 "Certificat Anthropic": "Anthropic certificate", "Vérifier ↗": "Verify ↗",
@@ -138,17 +136,6 @@ T = {
  "Tested template (GTmetrix), bilingual, internal linking, backlinks, sitemap, Search Console, tags, Open Graph, WebP.",
 "Un plan d'action priorisé, de la technique aux propositions de conversion (CTA, chatbot, blog longue traîne).":
  "A prioritised action plan, from technical fixes to conversion ideas (CTAs, chatbot, long-tail blog).",
-# case: automation
-"Automatiser le parcours client : confirmations, relances, retargeting": "Automating the customer journey: confirmations, follow-ups, retargeting",
-"Automatiser le parcours client : confirmations, relances, retargeting · Nezar Khazri": "Automating the customer journey: confirmations, follow-ups, retargeting · Nezar Khazri",
-"Shopify → n8n → API WhatsApp, avec une couche de mesure GA et pixels.": "Shopify → n8n → WhatsApp API, with a GA and pixel tracking layer.",
-"scénarios automatisés": "automated scenarios",
-"Certaines interactions clients dépendaient de tâches manuelles répétitives.": "Some customer interactions depended on repetitive manual tasks.",
-"Il fallait les rendre cohérentes et fiables, sans mobiliser l'équipe sur chaque commande.": "They had to become consistent and reliable, without tying up the team on every order.",
-"Source des données et des événements e-commerce.": "Source of e-commerce data and events.",
-"Orchestration des workflows.": "Workflow orchestration.", "Canal client des scénarios automatisés.": "Customer channel for the automated scenarios.",
-"Google Analytics, pixels Meta et TikTok.": "Google Analytics, Meta and TikTok pixels.",
-"Trois scénarios en place : confirmation de commandes, relances clients, retargeting sur événements.": "Three scenarios in place: order confirmation, customer follow-ups, event-based retargeting.",
 # case: insights
 "Comprendre les consommateurs dans leur contexte culturel, sur 8 pays": "Understanding consumers in their cultural context, across 8 countries",
 "Comprendre les consommateurs dans leur contexte culturel, sur 8 pays · Nezar Khazri": "Understanding consumers in their cultural context, across 8 countries · Nezar Khazri",
@@ -207,21 +194,20 @@ T = {
 "Expérience": "Experience", "Sampling, défis, récompenses, QR codes.": "Sampling, challenges, rewards, QR codes.",
 "Preuve de diffusion, check-ins par âge, genre, heures de pointe.": "Proof of play, check-ins by age, gender, peak hours.",
 "Une proposition commerciale complète, du DOOH à l'activation en club.": "A complete commercial proposal, from DOOH to in-club activation.",
-# case: vuarnet
-"Réduire les retours produit par une meilleure information avant l'achat": "Reducing product returns with better information before purchase",
-"Réduire les retours produit par une meilleure information avant l'achat · Nezar Khazri": "Reducing product returns with better information before purchase · Nezar Khazri",
-"Une référence de lunettes à 22,7 % de retours. Diagnostic par la donnée, hypothèse, A/B test, mesure.": "A sunglasses model with a 22.7% return rate. Data diagnosis, hypothesis, A/B test, measurement.",
-"22,7 → 5,3 %": "22.7 → 5.3%", "75 → 83 %": "75 → 83%", "taux de retour": "return rate", "satisfaction client": "customer satisfaction",
-"Sur le marché des lunettes premium, la performance e-commerce dépend du parcours d'achat, de la compréhension des produits et de l'après-commande.":
- "In premium eyewear, e-commerce performance depends on the purchase journey, product understanding and post-purchase experience.",
-"Une référence affichait 22,7 % de retours. Ses verres étaient « non teintés », une caractéristique qui pouvait être mal comprise avant la commande.":
- "One model had a 22.7% return rate. Its lenses were “untinted”, a feature that could be misunderstood before ordering.",
-"Un taux de retour élevé sur une référence.": "A high return rate on one product.",
-"Caractéristiques produit, informations affichées, comportements (Google Analytics, Hotjar, Shopify).": "Product features, displayed information, behaviour (Google Analytics, Hotjar, Shopify).",
-"Hypothèse": "Hypothesis", "Un manque de clarté ou de visibilité de la mention « non teinté ».": "A lack of clarity or visibility of the “untinted” mention.",
-"Reformuler et rendre visible l'information sur la fiche produit, comparer des variantes en A/B test.": "Reword the information and make it visible on the product page, compare variants in an A/B test.",
-"Résultats observés après optimisation : un taux de retour ramené de 22,7 % à 5,3 %, et une satisfaction client passée de 75 % à 83 %.":
- "Results observed after optimisation: return rate down from 22.7% to 5.3%, and customer satisfaction up from 75% to 83%.",
+# case: vuarnet (body comes from vuarnet.py)
+"De l'acquisition à la fidélisation : repenser l'expérience e-commerce chez Vuarnet": "From acquisition to retention: rethinking the e-commerce experience at Vuarnet",
+"De l'acquisition à la fidélisation : repenser l'expérience e-commerce chez Vuarnet · Nezar Khazri": "From acquisition to retention: rethinking the e-commerce experience at Vuarnet · Nezar Khazri",
+"Chef de Projet Marketing et E-commerce chez Vuarnet : acquisition, merchandising, conversion, CRM et IA. −76,7 % de retours sur un modèle de lunettes.":
+ "Marketing & E-commerce Project Manager at Vuarnet: acquisition, merchandising, conversion, CRM and AI. −76.7% returns on one eyewear model.",
+"Chef de Projet Marketing et E-commerce": "Marketing & E-commerce Project Manager",
+"Acquisition digitale, merchandising, optimisation de la conversion, CRM et fidélisation. −76,7 % de retours sur un modèle.": "Digital acquisition, merchandising, conversion optimisation, CRM and retention. −76.7% returns on one model.",
+"La météo change à Chamonix. n8n récupère la prévision, applique les règles, et Klaviyo envoie la bonne recommandation au bon segment. La mesure suit chaque événement.":
+ "The weather changes in Chamonix. n8n picks up the forecast, applies the rules, and Klaviyo sends the right recommendation to the right segment. Tracking follows every event.",
+"Prévision du jour": "Today's forecast", "Prévision reçue": "Forecast received", "Segment identifié": "Segment identified", "Contenu préparé": "Content prepared", "E-mail personnalisé": "Personalised email",
+"La neige renvoie la lumière. Nos verres Skilynx sont faits pour ça.": "Snow throws light back. Our Skilynx lenses are made for it.",
+"Grand soleil sur la baie : l'éblouissement en moins avec Blue Polarlynx.": "Bright sun on the bay, minus the glare, with Blue Polarlynx.",
+"En altitude, la lumière change de catégorie. Découvrez la collection Glacier.": "At altitude, light is another matter. Discover the Glacier collection.",
+"Marketing contextuel": "Contextual marketing", "Commandes correctrices": "Prescription orders", "Fidélisation CRM": "CRM retention", "Clienteling VIP": "VIP clienteling", "Analyse des avis": "Review analysis",
 # case: zara
 "Zara Rewear : une app et un dashboard pour donner une seconde vie aux vêtements": "Zara Rewear: an app and a dashboard to give clothes a second life",
 "Zara Rewear : une app et un dashboard pour donner une seconde vie aux vêtements · Nezar Khazri": "Zara Rewear: an app and a dashboard to give clothes a second life · Nezar Khazri",
@@ -247,7 +233,7 @@ T['Média'] = 'Media'
 T.update({'Diagnostic': 'Diagnosis', 'Planning': 'Calendar', 'Benchmark UX': 'UX benchmark'})
 # KPI numbers with French spacing
 NUM = [("+34 %", "+34%"), ("+27 %", "+27%"), ("100 %", "100%"), ("127 K", "127K"), ("300 K+", "300K+")]
-ATTRS = ('alt', 'content', 'aria-label', 'title', 'data-msg', 'data-label', 'data-suf')
+ATTRS = ('alt', 'content', 'aria-label', 'title', 'data-0', 'data-1', 'data-2', 'data-label', 'data-suf')
 missing = set()
 
 def tr(s):
@@ -264,8 +250,10 @@ def tr(s):
     lead = s[:len(s) - len(s.lstrip())]; trail = s[len(s.rstrip()):]
     return lead + html.escape(v, quote=False) + trail
 
+BI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bi_en.json')))
 def translate(doc, fr_path, en_path, depth):
     out = []
+    doc = re.sub(r'<!--BI:(\w+)-->.*?<!--/BI-->', r'<!--SLOT:\1-->', doc, flags=re.S)
     for part in re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)', doc, flags=re.S):
         if part.startswith('<script') or part.startswith('<style'): out.append(part); continue
         if part.startswith('<'):
@@ -274,11 +262,11 @@ def translate(doc, fr_path, en_path, depth):
             out.append(part)
         else:
             out.append(tr(part))
-    d = ''.join(out)
+    d = re.sub(r'<!--SLOT:(\w+)-->', lambda m: BI[m.group(1)], ''.join(out))
     d = d.replace('<html lang="fr">', '<html lang="en">')
     d = d.replace('"jobTitle": "Marketing digital, data & e-commerce"', '"jobTitle": "Digital marketing, data & e-commerce"')
     # assets go one level up
-    d = re.sub(r'(src|href|poster)="((?:\.\./)*)(assets/|styles\.css|main\.js|cv/)', lambda m: f'{m.group(1)}="../{m.group(2)}{m.group(3)}', d)
+    d = re.sub(r'(src|href|poster)="((?:\.\./)*)(assets/|styles\.css|main\.js|vuarnet\.css|vuarnet\.js|cv/)', lambda m: f'{m.group(1)}="../{m.group(2)}{m.group(3)}', d)
     d = d.replace('cv/nezar-khazri-cv.pdf', 'cv/nezar-khazri-cv-en.pdf')  # English CV
     # canonical / og url
     d = d.replace(f'<link rel="canonical" href="{DOMAIN}{fr_path}">', f'<link rel="canonical" href="{DOMAIN}/en{fr_path}">')
